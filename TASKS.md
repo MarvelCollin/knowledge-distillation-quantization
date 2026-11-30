@@ -18,9 +18,9 @@ Last updated 2026-11-30.
 
 Pre-registered in `experiments/external_replication.md`. Harness, seed and sample budget as in the paper.
 
-- [ ] `Qwen/Qwen2.5-Math-1.5B` and `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, bf16
-- [ ] Both models at W4 group-128 simulated, seeds 1234, 42 and 2026
-- [ ] Outcome recorded against the registered criterion
+- [x] `Qwen/Qwen2.5-Math-1.5B` and `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, bf16
+- [x] Both models at W4 group-128 simulated, seeds 1234, 42 and 2026
+- [x] Outcome recorded against the registered criterion
 - [ ] Report the 2026-09-02 pilot as a pilot (bf16 only, 2,048-token budget, think ratio 0.85)
 
 ### 1.2 Real low-bit kernels
@@ -65,7 +65,7 @@ reported separately from the original registered analysis.
 - [ ] Trend test of the gap across bit width
 - [ ] Equivalence bounds for every 4-bit gap
 - [ ] Update size against quantization step for public distilled models at 1.5B, 7B and 14B
-- [ ] Rank and sparsity structure of the distillation update
+- [x] Rank and sparsity structure of the distillation update
 - [ ] Grid comparison between the two round-to-nearest implementations
 - [ ] Measured memory figures and the key-value cache footprint
 

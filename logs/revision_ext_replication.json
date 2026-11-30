@@ -1,0 +1,112 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "ext_bf16": {
+      "gap_test_rate_pts": 18.528880089523973,
+      "ci": [
+        13.210086457760976,
+        23.977312028190923
+      ],
+      "label": "present",
+      "gap_solved_problems": 29.0,
+      "ci_solved": [
+        18.0,
+        41.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_extrep_b2048_bf16.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_extrep_b2048_bf16.json",
+          "seed": 1234,
+          "solved_original": 36,
+          "solved_distilled": 65,
+          "only_original": 4,
+          "only_distilled": 33,
+          "mcnemar_p": 1.0843941709026694e-06
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.05964912280701755,
+          "pass_at_5": 0.15789473684210525,
+          "test_rate_all_samples": 0.19218386846862356
+        },
+        "distilled": {
+          "pass_at_1": 0.16842105263157894,
+          "pass_at_5": 0.2850877192982456,
+          "test_rate_all_samples": 0.318490143754842
+        }
+      }
+    },
+    "ext_w4": {
+      "gap_test_rate_pts": 7.608103067343836,
+      "ci": [
+        4.168412658164411,
+        11.239550796343773
+      ],
+      "label": "present",
+      "gap_solved_problems": 28.333333333333332,
+      "ci_solved": [
+        20.333333333333332,
+        36.666666666666664
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_extrep_b2048_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_extrep_b2048_w4g128.json",
+          "seed": 1234,
+          "solved_original": 26,
+          "solved_distilled": 60,
+          "only_original": 1,
+          "only_distilled": 35,
+          "mcnemar_p": 1.076841726899147e-09
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_extrep_b2048_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_extrep_b2048_w4g128_s42.json",
+          "seed": 42,
+          "solved_original": 30,
+          "solved_distilled": 53,
+          "only_original": 5,
+          "only_distilled": 28,
+          "mcnemar_p": 6.618769839406013e-05
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_extrep_b2048_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_extrep_b2048_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 27,
+          "solved_distilled": 55,
+          "only_original": 2,
+          "only_distilled": 30,
+          "mcnemar_p": 2.4633482098579407e-07
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.04853801169590644,
+          "pass_at_5": 0.12095506832348943,
+          "test_rate_all_samples": 0.18557860606582308
+        },
+        "distilled": {
+          "pass_at_1": 0.14093567251461978,
+          "pass_at_5": 0.24963632858369705,
+          "test_rate_all_samples": 0.26285328971908983
+        }
+      },
+      "retention_bound": {
+        "p95_gap_minus_half_reference": 1.0228166316166027,
+        "smallest_fraction_excluded": 0.561
+      }
+    }
+  }
+}
