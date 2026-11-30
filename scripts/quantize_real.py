@@ -103,6 +103,8 @@ def main() -> None:
     ap.add_argument("--config", default="config/config.yaml")
     ap.add_argument("--save-mode", choices=["fake", "compressed"], default="fake",
                     help="fake (default): dequantize back to bf16 and save a plain checkpoint")
+    ap.add_argument("--device", default="cuda:0",
+                    help="Device for the model during oneshot; cpu suits data-free RTN.")
     args = ap.parse_args()
 
     if args.group_size != 128:
@@ -130,7 +132,7 @@ def main() -> None:
 
     print(f"loading {args.model}...")
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, torch_dtype="auto", device_map={"": 0}, trust_remote_code=True)
+        args.model, torch_dtype="auto", device_map={"": args.device}, trust_remote_code=True)
 
     recipe = build_recipe(args.method, args.bits, args.group_size, ignore=["lm_head"])
     print(f"running {args.method.upper()} W{args.bits}A16 oneshot "
