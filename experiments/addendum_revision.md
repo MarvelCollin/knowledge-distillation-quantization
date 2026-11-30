@@ -230,3 +230,13 @@ The server restarted at about 07:17 UTC while the general-base cell at W4 group 
 running (started 07:13 UTC). The cell is rerun in full when the restarted queue reaches it; the partial
 output of the interrupted run is overwritten and was not read. Cells completed before the restart are
 unaffected.
+
+### 2026-11-30. Correction to the entry on the bf16 seed-42 rerun
+
+The rerun did not repeat the original arm. The evaluator reuses an arm whose record is complete and
+whose settings are unchanged, and the original-arm record of the first run (written 04:15:55 UTC, all
+228 problems with five samples, registered settings) was complete before the distilled arm failed, so
+only the distilled arm was generated again. The earlier statement that both arms are rerun and the
+original-arm record overwritten is wrong. The reused record had not been read when this correction was
+written. The interrupted W4 group-128 seed-2026 cell had no complete arm record at the restart, so
+both of its arms are generated again.
