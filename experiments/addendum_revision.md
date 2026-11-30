@@ -1,0 +1,181 @@
+# Registered addendum: revision experiments
+
+Registered 2026-11-30, before any new draw listed below was run. The commit that adds this file is
+the registration timestamp.
+
+Existing draws were known when this was written, including that the W5 test-rate interval excludes
+zero on both existing draws. Only the new draws are prospective. Every label below is also computed
+on the new draws alone, as a sensitivity analysis.
+
+## Why this addendum exists
+
+Reviewers of the first submission asked for (a) at least three draws in the transition region of the
+precision ladder and in the group-size control, (b) the external replication of
+`experiments/external_replication.md`, and (c) a check with real low-bit kernels. This addendum fixes,
+in advance, which new cells are run and how they are analysed.
+
+It does not change any earlier registration or its recorded verdict. The W5 cell of the dose-response
+remains "not replicated under the registered rule", and the instruct-track crossover remains
+"not confirmed". The one-bit cross-track offset stays "suggestive" whatever labels the instruct cells
+receive below. Everything here is reported as analysis added at revision time, separately from the
+original registered analyses.
+
+## What a draw is
+
+A draw is one evaluation of a fixed checkpoint with one decoding seed. Training seeds are not varied.
+The general-base track uses the seed-7 training checkpoint throughout, as in the paper. Intervals
+therefore cover problems and decoding randomness, not training randomness.
+
+## Seeds and draw count
+
+Decoding seeds: 1234, 42, 2026. Every cell listed below ends with exactly three draws, one per seed.
+Existing draws at seeds 1234 and 42 are reused. No fourth draw is added to any cell.
+
+An earlier public task list named 7 as the third seed. It was changed to 2026 before any draw at
+either value existed, to avoid confusion with the training seed.
+
+## Cells
+
+General-base track, original and distilled arm in every cell, simulated weight-only quantization with
+`scripts/quantize_int8.py`, grid-checked with `scripts/probe_quant_grid.py` before evaluation:
+
+| Cell | Existing seeds | New seeds |
+|---|---|---|
+| bf16 | 1234 | 42, 2026 |
+| W4 group-128 | 1234, 42 | 2026 |
+| W5 group-128 | 1234, 42 | 2026 |
+| W6 group-128 | 1234 | 42, 2026 |
+| W7 group-128 | 1234 | 42, 2026 |
+| W8 group-128 | 1234 | 42, 2026 |
+| W4 group-64 | 1234 | 42, 2026 |
+| W4 group-32 | 1234 | 42, 2026 |
+
+Instruct track, original and distilled arm, group-128: W6 and W7 at seed 2026.
+
+No other cell of these two tracks is run under this addendum.
+
+## Harness and engine
+
+Unchanged from the paper: 228 held-out problems, 5 samples per problem, temperature 0.6, top-p 0.95,
+30,720 new tokens, think ratio 0.5, repetition penalty 1.05 in the code phase, sandboxed execution.
+
+Engine scheduling settings change for the new draws: 76 prompts per call (`EVAL_CHUNK_SIZE=76`),
+48 concurrent sequences (`EVAL_MAX_NUM_SEQS=48`), and synchronous output processing
+(`--sync-output`) for every new draw. Per-request seeds are the decoding seed plus the sample index,
+so these settings change scheduling, not sampling parameters or seeds. Each result file records the
+values used (`engine_chunk_size`, `engine_max_num_seqs`, `sync_output`). Both arms of a draw share
+the same image and settings.
+
+Gate before any governed draw: the general-base distilled bf16 cell at seed 1234 is re-run with the
+new settings, under a fresh label so that no stored record is reused, and compared with the recorded
+run. Its result file must show the new settings. Pass: solved count within 2 of the record, test rate
+within 3 points, exact McNemar p > 0.05. On failure the original settings (24 prompts per call, 16
+concurrent sequences) are gated the same way, with `--sync-output`; if that passes, every new draw
+uses them. If that also fails, no governed draw runs until a dated entry in the deviation log below
+records the cause. The gate run is never used as a draw.
+
+## Records
+
+Only complete records (228 problems, 5 samples each) are read. A crashed run is resumed from its saved
+generations or re-run, at the same seed and settings; no run is repeated because of its results.
+Nothing is excluded; truncated outputs are scored as produced.
+
+## Analysis, fixed now
+
+Primary metric: test-case pass rate as in the paper. For each arm and problem it uses the first
+sample: passed tests summed over problems, divided by total tests. Per-problem passed counts are
+averaged over the three draws before pooling.
+
+Gap: distilled minus original test-case rate, in percentage points.
+
+Interval: paired bootstrap over the 228 problems, 20,000 resamples, percentile 95% interval,
+random seed 12345. Each resample draws 228 problems with replacement and recomputes the pooled ratio.
+The same resampled problem indices are used for every cell, so joint quantities are computed per
+resample. Intervals are not adjusted for multiplicity. Implementation: `scripts/revision_analysis.py`
+as committed with this file; any later change to it is entered in the deviation log. Its self-check
+reproduces the published single-draw ladder intervals; for the W5 seed-42 cell it gives
+[+6.1, +12.5] where the first submission printed [+5.2, +13.4], with the point estimate unchanged.
+Both intervals lie above zero, and the source of the printed value was not recovered.
+
+The solved-count verdict applies the same labels and resampling to the per-problem solved flag (any
+of five samples), averaged over the draws, as a difference in problems.
+
+Labels:
+
+- "present": the interval lies above zero.
+- "reversed": the interval lies below zero.
+- "not detected": the interval contains zero.
+
+Bracket over the group-128 ladder W4 to W8: the lower edge is the highest width at and below which no
+cell is "present"; the upper edge is the lowest width at and above which every cell is "present".
+If a "present" cell is followed by a cell that is not "present" at a higher width, the pattern is
+reported as non-monotone and no bracket is given. No single-bit crossover is claimed.
+
+Secondary, reported beside the primary: solved count per draw; pass@1 and pass@5 per problem pooled
+over the 15 samples of the three draws with the unbiased estimator; test-case rate over all five
+samples; per-draw exact McNemar tests, in the supplementary material only and never combined by
+counting.
+
+Interaction, general-base track only: the three-draw bf16 gap minus the three-draw gap of each
+quantized cell, resampled jointly. "Reduced" if the interval lies above zero, otherwise "not
+distinguishable from the bf16 gain".
+
+Trend: the least-squares slope of the five group-128 gaps (W4 to W8) on bit width, in points per bit,
+resampled jointly.
+
+Retention bound, for W4 group-128, group-64 and group-32: the 95th bootstrap percentile of
+(cell gap - 0.5 x bf16 gap), resampled jointly, and the smallest fraction f of the bf16 gap whose
+bound lies below zero. Below zero at 0.5: "not detected; under half the bf16 gain". Otherwise:
+"not detected; half the bf16 gain not excluded". The 0.5 margin follows the 50% effect-retention
+convention of non-inferiority trials and was set knowing the two existing W4 draws; f is the primary
+report. The retention label is used only for a cell labelled "not detected"; the bound and f are
+reported for all three. No cell is described as "equivalent".
+
+A "present" label at W4 group-64 or group-32 is reported as contradicting the group-size prediction.
+
+## Amendment to `experiments/external_replication.md`
+
+1. Criterion metric. The registration names test-case pass rate as primary; the criterion is applied
+   to it, with "excludes zero" read as "lies above zero". The gain is declared present at W4 if the
+   interval of the test-rate gap, averaged over the three W4 draws, lies above zero, and absent if it
+   contains zero or lies below zero while the bf16 interval lies above zero. If the bf16 interval contains zero, the
+   experiment is uninformative. The solved-count verdict is reported beside it; if the two differ,
+   both are stated wherever the result is cited. No floor-effect exemption is applied.
+2. Draws. The W4 pair runs at seeds 1234, 42 and 2026 from the start. This replaces the registration's
+   "Draw discipline" section in full; no W4 cell of this experiment existed when this was written.
+   The bf16 pair is one draw at seed 1234: its role is only to establish that a gain exists before
+   quantization.
+3. Pilot disclosure. A bf16-only pilot of this experiment ran on 2026-09-02 at decoding seed 1234
+   with a 2,048-token budget and a think ratio of 0.85, not the paper harness. Its first output was
+   written at 05:33:59 UTC, 19 minutes 47 seconds after the registration commit at 05:14:12 UTC. It
+   cannot be shown that the pilot started after the registration commit. It solved 35 of 228 problems
+   with test-case rate 15.0% for Qwen/Qwen2.5-Math-1.5B and 64 of 228 with 31.1% for
+   deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B. Its bf16 outcome was known when this amendment was
+   written, and it was not reported in the first submission. No W4 cell of this experiment had been
+   run. The pilot is reported as a pilot and is not part of the registered result.
+4. The prediction and the pre-declared falsification clause are unchanged.
+
+## Real low-bit kernels
+
+Descriptive, with no success criterion. Checkpoints are written by llm-compressor as round-to-nearest
+weight-only checkpoints in compressed form (8-bit per output channel; 4-bit with group size 128) and
+served by a current vLLM release that loads them natively; the engine version is recorded in each
+result. One draw at seed 1234 on all 228 problems: the general-base original and distilled arms at
+8 and 4 bits, the instruct original and distilled arms at 4 bits, and a bf16 distilled control under
+the same engine. A compressed checkpoint is also compared with its dequantized twin on the 100 fixed
+sequences of `scripts/activation_probe.py`.
+
+If no engine loads the compressed checkpoints, the fallback is llama.cpp with Q8_0 and Q4_K_M
+weights on the 76 problems whose index is divisible by 3, reported as a different quantizer.
+
+Deployment statements cite the real-kernel cells whether or not they agree with simulation.
+Simulation remains the only instrument for configurations no kernel supports (W5 to W7, the
+group-size axis).
+
+## Scope of what is registered
+
+Any analysis not listed here is labelled post hoc wherever it is reported.
+
+## Deviation log
+
+Append-only. Each entry is dated and written before the affected result is read.

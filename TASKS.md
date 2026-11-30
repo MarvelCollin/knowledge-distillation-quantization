@@ -19,7 +19,7 @@ Last updated 2026-11-30.
 Pre-registered in `experiments/external_replication.md`. Harness, seed and sample budget as in the paper.
 
 - [ ] `Qwen/Qwen2.5-Math-1.5B` and `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, bf16
-- [ ] Both models at W4 group-128 simulated, seeds 1234, 42 and 7
+- [ ] Both models at W4 group-128 simulated, seeds 1234, 42 and 2026
 - [ ] Outcome recorded against the registered criterion
 - [ ] Report the 2026-09-02 pilot as a pilot (bf16 only, 2,048-token budget, think ratio 0.85)
 
@@ -33,11 +33,12 @@ Pre-registered in `experiments/external_replication.md`. Harness, seed and sampl
 
 ### 1.3 Additional draws
 
-Target is three draws per cell (seeds 1234, 42, 7). These draws follow the addendum and are
+Target is three draws per cell (seeds 1234, 42, 2026). These draws follow the addendum and are
 reported separately from the original registered analysis.
 
 | Cell | Draws today | Still to run |
 |---|---|---|
+| Base bf16 | 1 | 2 |
 | Base W4 group-128 | 2 | 1 |
 | Base W5 group-128 | 2 | 1 |
 | Base W6 group-128 | 1 | 2 |

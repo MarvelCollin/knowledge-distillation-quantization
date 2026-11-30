@@ -500,6 +500,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
         **cache_key,
         "engine_chunk_size": 8 if is_teacher else EVAL_CHUNK_SIZE,
         "engine_max_num_seqs": 8 if is_teacher else EVAL_MAX_NUM_SEQS,
+        "sync_output": SYNC_OUTPUT,
     })
 
     gen_cache = _gen_cache_path(label)
