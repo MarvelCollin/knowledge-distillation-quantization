@@ -203,3 +203,23 @@ reason, with no generation for either model. The queue then wrote and grid-check
 checkpoints and started the seed-1234 W4 cell, which was stopped after loading the problem list and
 before loading any model. No generation and no result file of this experiment exists apart from the
 disclosed pilot. From here on the queue halts this experiment on any cell failure.
+
+### 2026-11-30. General-base bf16 cell at seed 42 rerun after an infrastructure failure
+
+The first run of this cell finished the original arm and then stopped before loading the distilled
+arm. The launcher of the external replication waited for free GPU memory, saw it in the pause between
+the two arms of this cell and started its own first cell, so the distilled arm found 1.8 GB free and
+stopped with no generation. The cell is rerun in full, both arms, with the registered settings, after
+the first pass of the queue. The original-arm record of the failed run is overwritten; its result was
+not read. The external replication cells ran alone on the GPU and are unaffected.
+
+### 2026-11-30. Real-kernel software environment
+
+vLLM 0.33.0 pins compressed-tensors 0.17.0, and no llm-compressor release supports that version
+together with the torch and transformers versions of that engine. The compressed checkpoints are
+therefore written in a separate environment of the same image (llm-compressor 0.12.0.3 with
+compressed-tensors 0.17.1, on the CPU) and served by vLLM 0.33.0 (torch 2.14.0, transformers 5.20.2,
+Python 3.12). The simulated cells ran on vLLM 0.6.6.post1 under Python 3.10, so engine, libraries and
+interpreter all differ. Real-kernel cells are compared with each other and with the bf16 distilled
+control under the new engine; any comparison with a simulated cell names the engine change. The exact
+package versions are in the image's freeze files.
