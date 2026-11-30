@@ -1,0 +1,13 @@
+{
+  "original": "Qwen/Qwen2.5-1.5B",
+  "distilled": "outputs_general_v2/final_last",
+  "group_size": 64,
+  "n_layers": 196,
+  "means": {
+    "4": {
+      "kd_cos": 0.20646616457487807,
+      "noise_rel": 0.11455854446608194,
+      "frac_erased": 0.45550857200412476
+    }
+  }
+}
