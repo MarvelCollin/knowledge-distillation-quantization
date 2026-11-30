@@ -223,3 +223,10 @@ Python 3.12). The simulated cells ran on vLLM 0.6.6.post1 under Python 3.10, so 
 interpreter all differ. Real-kernel cells are compared with each other and with the bf16 distilled
 control under the new engine; any comparison with a simulated cell names the engine change. The exact
 package versions are in the image's freeze files.
+
+### 2026-11-30. Server restart during the queue
+
+The server restarted at about 07:17 UTC while the general-base cell at W4 group 128, seed 2026, was
+running (started 07:13 UTC). The cell is rerun in full when the restarted queue reaches it; the partial
+output of the interrupted run is overwritten and was not read. Cells completed before the restart are
+unaffected.
