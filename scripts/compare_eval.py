@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import sys
 from pathlib import Path
 
@@ -40,6 +41,9 @@ from src.utils.reasoning import extract_code
 _INTERMEDIATE = Path("outputs/eval/intermediate")
 
 MEM_CEILING_GB = 22.0
+
+EVAL_CHUNK_SIZE = int(os.environ.get("EVAL_CHUNK_SIZE", "24"))
+EVAL_MAX_NUM_SEQS = int(os.environ.get("EVAL_MAX_NUM_SEQS", "16"))
 
 EVAL_DTYPE = "bfloat16"
 
@@ -325,7 +329,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
                 trust_remote_code=True,
                 enforce_eager=False,
                 enable_prefix_caching=True,
-                max_num_seqs=8 if is_teacher else 16,
+                max_num_seqs=8 if is_teacher else EVAL_MAX_NUM_SEQS,
                 enable_chunked_prefill=True,
                 max_num_batched_tokens=2048,
                 swap_space=16,
@@ -340,7 +344,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
             post_load = gpu_used_gb()
             print(f"  GPU after load: {post_load:.1f}GB used  (delta +{post_load - pre_used:.1f}GB)")
 
-            eval_chunk_size = 8 if is_teacher else 24
+            eval_chunk_size = 8 if is_teacher else EVAL_CHUNK_SIZE
             gen_mode = "budget-forced"
             total_chunks = (len(formatted_prompts) + eval_chunk_size - 1) // eval_chunk_size
             print(f"  Generating {len(problems)} prompts × {num_samples} samples via vLLM "
@@ -492,7 +496,11 @@ def evaluate_model(label: str, model_path: str, problems: list,
                 f"  {first['passed']}/{first['total']} test cases{trunc_tag}"
             )
 
-    summary = _finalise(label, results, dataset_name, k, meta=cache_key)
+    summary = _finalise(label, results, dataset_name, k, meta={
+        **cache_key,
+        "engine_chunk_size": 8 if is_teacher else EVAL_CHUNK_SIZE,
+        "engine_max_num_seqs": 8 if is_teacher else EVAL_MAX_NUM_SEQS,
+    })
 
     gen_cache = _gen_cache_path(label)
     if gen_cache.exists():
