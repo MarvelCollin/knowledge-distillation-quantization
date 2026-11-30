@@ -7,10 +7,10 @@ Last updated 2026-11-30.
 
 - [x] Manuscript split into one file per section on Overleaf and synced to the latest text
 - [x] Evaluation server ready: GPU free, disk space cleared, both storage drives mounted, base models cached
-- [ ] Rebuild the evaluation image
-- [ ] Restore the base-track checkpoints (original and distilled) from backup
-- [ ] Merge the two halves of the teacher cache (needed only if a new student is trained)
-- [ ] Gate: re-run one recorded cell and confirm it reproduces before any new number is trusted
+- [ ] Rebuild the evaluation image and record the exact package versions
+- [ ] Gate: re-run the base distilled bf16 cell (seed 1234) and compare it per problem with the recorded run
+- [ ] Snapshot of the manuscript before the first edit, and a highlighted-diff test run
+- [ ] Commit the registered addendum for the new draws and the amended external-replication criterion
 
 ## 1. Experiments
 
@@ -18,82 +18,89 @@ Last updated 2026-11-30.
 
 Pre-registered in `experiments/external_replication.md`. Harness, seed and sample budget as in the paper.
 
-- [ ] `Qwen/Qwen2.5-Math-1.5B`, bf16
-- [ ] `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, bf16
-- [ ] `Qwen/Qwen2.5-Math-1.5B`, W4 group-128 simulated
-- [ ] `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, W4 group-128 simulated
-- [ ] Paired tests and bootstrap intervals, outcome recorded against the registered criterion
+- [ ] `Qwen/Qwen2.5-Math-1.5B` and `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B`, bf16
+- [ ] Both models at W4 group-128 simulated, seeds 1234, 42 and 7
+- [ ] Outcome recorded against the registered criterion
 - [ ] Report the 2026-09-02 pilot as a pilot (bf16 only, 2,048-token budget, think ratio 0.85)
 
-### 1.2 Additional draws
+### 1.2 Real low-bit kernels
 
-Target is three draws per cell on the general-base track. These draws are added after the registered
-analysis and are reported separately from it.
+- [ ] Serving spike: compressed 8-bit and 4-bit checkpoints on a current inference engine
+- [ ] Kernel check: compressed checkpoint against its dequantized twin on fixed sequences
+- [ ] Base track, original and distilled, 8-bit and 4-bit, all 228 problems
+- [ ] Instruct track, original and distilled, real round-to-nearest 4-bit
+- [ ] Measured size, memory and throughput for each cell
+
+### 1.3 Additional draws
+
+Target is three draws per cell (seeds 1234, 42, 7). These draws follow the addendum and are
+reported separately from the original registered analysis.
 
 | Cell | Draws today | Still to run |
 |---|---|---|
-| W4 group-128 | 2 (seeds 1234, 42) | 1 |
-| W5 group-128 | 2 (seeds 1234, 42) | 1 |
-| W6 group-128 | 1 (seed 1234) | 2 |
-| W7 group-128 | 1 (seed 1234) | 2 |
-| W8 group-128 | 1 (seed 1234) | 2 |
-| W4 group-64 | 1 (seed 1234) | 2 |
-| W4 group-32 | 1 (seed 1234) | 2 |
+| Base W4 group-128 | 2 | 1 |
+| Base W5 group-128 | 2 | 1 |
+| Base W6 group-128 | 1 | 2 |
+| Base W7 group-128 | 1 | 2 |
+| Base W8 group-128 | 1 | 2 |
+| Base W4 group-64 | 1 | 2 |
+| Base W4 group-32 | 1 | 2 |
+| Instruct W6 group-128 | 2 | 1 |
+| Instruct W7 group-128 | 2 | 1 |
 
-- [ ] W4 group-128, third draw
-- [ ] W5 group-128, third draw
-- [ ] W6 group-128, second and third draw
-- [ ] W7 group-128, second and third draw
-- [ ] W8 group-128, second and third draw
-- [ ] W4 group-64, second and third draw
-- [ ] W4 group-32, second and third draw
-- [ ] Recompute the ladder, group-size and threshold tables and the draw-count table
+- [ ] Base cells completed to three draws
+- [ ] Instruct cells completed to three draws
+- [ ] Ladder, group-size, threshold and draw-count tables recomputed
 
-### 1.3 Real low-bit kernels
+### 1.4 Second student size
 
-- [ ] Short spike to choose the backend (bitsandbytes, llama.cpp or GPTQModel)
-- [ ] Adapter so the backend runs the same two-phase decoding as the main harness
-- [ ] 8-bit and 4-bit, original and distilled, on a fixed subset of the 228 problems
-- [ ] Measured memory and latency for each cell
-- [ ] Compare against the simulated cells on the same subset
+- [ ] Train a Qwen2.5-0.5B student with the same recipe
+- [ ] Register the predicted cells from the measured update before any evaluation
+- [ ] Evaluate original and distilled at bf16, W4, W6 and W8
 
-### 1.4 Second student size (optional)
+### 1.5 Analyses without generation
 
-- [ ] Fix the student (Qwen2.5 0.5B shares the vocabulary of the teacher cache)
-- [ ] Register the prediction from the step fraction before any evaluation
-- [ ] Train, then evaluate at bf16, INT8 and W4
+- [ ] Interaction test of the gap between bf16 and 4-bit
+- [ ] Trend test of the gap across bit width
+- [ ] Equivalence bounds for every 4-bit gap
+- [ ] Update size against quantization step for public distilled models at 1.5B, 7B and 14B
+- [ ] Rank and sparsity structure of the distillation update
+- [ ] Grid comparison between the two round-to-nearest implementations
+- [ ] Measured memory figures and the key-value cache footprint
 
 ## 2. Manuscript
 
 ### 2.1 Length and structure
 
-- [ ] Move to supplementary material: the three appendices, the benchmark-defect robustness section, the reproducibility detail, the error taxonomy, the pre-registration texts and the secondary tables
+- [ ] Move to supplementary material: the appendices, secondary robustness checks and secondary tables
 - [ ] Shorten the introduction, related work, limitations and conclusion
-- [ ] Remove statements of the same finding repeated across abstract, introduction, results, limitations and conclusion
+- [ ] Remove statements of the same finding repeated across sections
 
 ### 2.2 Claims and wording
 
-- [ ] State the scope in the title, abstract and conclusion: one model family, one 1.5B scale, one teacher, one corpus
-- [ ] State up front that the result is conditional on quantizer family and task
-- [ ] Replace "erased" with "not detected" where the evidence is a null result
-- [ ] Present the step-fraction band as descriptive, and the cosine and step-fraction anchors as one threshold
-- [ ] State the pre-registration irregularities plainly
+- [ ] Scope stated in the title, abstract and conclusion
+- [ ] Conditionality on quantizer family and task stated up front
+- [ ] "Not detected" instead of "erased" where the evidence is a null result, with equivalence bounds
+- [ ] Step-fraction band presented as descriptive
+- [ ] Weight-space comparison led by fixed-granularity numbers
+- [ ] Pre-registration record with an irregularities column
 
 ### 2.3 New text
 
-- [ ] Results of 1.1 to 1.4
-- [ ] Discussion of how the threshold is expected to behave at larger model scale
-- [ ] Discussion of low-rank and sparse residual compensation on a 4-bit backbone
-- [ ] Replace theoretical memory figures with measured ones where 1.3 provides them
+- [ ] Results of sections 1.1 to 1.5
+- [ ] Discussion of model scale
+- [ ] Discussion of low-rank and sparse residual compensation
+- [ ] Measured memory figures and the key-value cache paragraph
 
 ### 2.4 References
 
-- [ ] Review entries 1, 72, 77 to 81 and 88 to 93
-- [ ] Check IEEE style and citation order
+- [ ] Update the authors' own quantization and explainability paper to its published version
+- [ ] Review the loosely related compression and pruning entries
+- [ ] Published versions for preprint entries where they exist; IEEE style; citation order
 
 ### 2.5 Template
 
-- [ ] Restore the IEEE Access header fields
+- [ ] Abstract within 250 words, IEEE Access header fields, grammar and math pass
 
 ## 3. Resubmission package
 
@@ -101,5 +108,7 @@ analysis and are reported separately from it.
 - [ ] PDF with every change highlighted against the submitted version
 - [ ] Clean LaTeX source and PDF
 - [ ] Supplementary material archive
-- [ ] New tagged release, and the Data and Code Availability section updated to it
+- [ ] Checkpoints and per-problem records published, availability section updated
+- [ ] New tagged release
+- [ ] Cover letter
 - [ ] Approval from all authors
