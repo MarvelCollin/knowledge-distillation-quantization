@@ -179,3 +179,27 @@ Any analysis not listed here is labelled post hoc wherever it is reported.
 ## Deviation log
 
 Append-only. Each entry is dated and written before the affected result is read.
+
+### 2026-11-30. External replication, forced change of decoding budget
+
+Qwen/Qwen2.5-Math-1.5B has a 4,096-token context (max_position_embeddings 4096), so the paper
+harness cannot run on it: the engine refuses a 32,768-token context. The harness reserves 2,048
+tokens for the prompt, which leaves at most 2,048 new tokens. Every cell of the external replication,
+both arms, therefore uses 2,048 new tokens. Nothing else changes: the think ratio stays 0.5 as in the
+paper, and seeds, draws, engine settings, metric, criterion, analysis and falsification clause are as
+registered.
+
+The 2026-09-02 pilot also used 2,048 new tokens, consistent with this limit, with a think ratio of
+0.85; its records do not state the reason. That ratio is not adopted, because the context limit
+forces only the budget and the pilot's bf16 outcome at 0.85 is known. The limit was not carried into
+the registration or this addendum, which is why both name the paper harness.
+
+The result holds for a 2,048-token budget only and is not in the units of the paper's 30,720-token
+cells. Truncation counts are reported for every cell; truncation is no ground for an exemption. If the
+bf16 gain is not detected at this budget, the outcome is "uninformative".
+
+When the queue first reached this experiment, the bf16 cell failed twice at model load for this
+reason, with no generation for either model. The queue then wrote and grid-checked both W4
+checkpoints and started the seed-1234 W4 cell, which was stopped after loading the problem list and
+before loading any model. No generation and no result file of this experiment exists apart from the
+disclosed pilot. From here on the queue halts this experiment on any cell failure.
