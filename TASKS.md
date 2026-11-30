@@ -7,10 +7,10 @@ Last updated 2026-11-30.
 
 - [x] Manuscript split into one file per section on Overleaf and synced to the latest text
 - [x] Evaluation server ready: GPU free, disk space cleared, both storage drives mounted, base models cached
-- [ ] Rebuild the evaluation image and record the exact package versions
-- [ ] Gate: re-run the base distilled bf16 cell (seed 1234) and compare it per problem with the recorded run
-- [ ] Snapshot of the manuscript before the first edit, and a highlighted-diff test run
-- [ ] Commit the registered addendum for the new draws and the amended external-replication criterion
+- [x] Rebuild the evaluation image and record the exact package versions
+- [x] Gate: re-run the base distilled bf16 cell (seed 1234) and compare it per problem with the recorded run
+- [x] Snapshot of the manuscript before the first edit, and a highlighted-diff test run
+- [x] Commit the registered addendum for the new draws and the amended external-replication criterion
 
 ## 1. Experiments
 
