@@ -240,3 +240,42 @@ only the distilled arm was generated again. The earlier statement that both arms
 original-arm record overwritten is wrong. The reused record had not been read when this correction was
 written. The interrupted W4 group-128 seed-2026 cell had no complete arm record at the restart, so
 both of its arms are generated again.
+
+### 2026-12-01. Real low-bit kernels: 8-bit granularity, quantizer grid, bf16 control, engine process
+
+Written before any real-kernel cell produced a result.
+
+8-bit granularity. The section above registers 8-bit checkpoints per output channel, the granularity
+of the paper's simulated 8-bit cells. In compressed-tensors 0.17.1 the W8A16 preset of llm-compressor
+is group-128, so the first 8-bit checkpoints were written at group 128. They were compared with the
+simulated quantizer on the CPU only and never evaluated. They are replaced by checkpoints written with
+an explicit symmetric per-output-channel scheme, as registered (commit `db22785`). The real 8-bit cell
+is compared with the paper's simulated per-channel 8-bit cell.
+
+Quantizer grid. Both quantizers are symmetric round-to-nearest with the scale taken from the absolute
+maximum of each group or channel. At 4 bits the llm-compressor scale is 0.933 times the simulated one
+(the maximum divided by 7.5 instead of 7) and uses all 16 codes from -8 to 7, where
+`scripts/quantize_int8.py` uses 15 codes from -7 to 7. At 8 bits the scales differ by about 0.3%.
+Measured on the general-base checkpoints with `scripts/compare_quant_grids.py`
+(`logs/quant_grids_*.json`), as error relative to the bf16 weights:
+
+| Precision | Real error | Simulated error | Weights identical |
+|---|---|---|---|
+| 4 bits, group 128 | 0.118 | 0.125 | 17% |
+| 8 bits, per channel | 0.0104 | 0.0101 | 49% |
+
+Real-kernel cells therefore differ from simulated cells in the quantizer grid as well as in the
+engine. Comparing each compressed checkpoint with its dequantized bf16 twin separates kernel error from
+the grid.
+
+bf16 control. The control runs both arms, original and distilled, instead of the distilled arm alone,
+so that the bf16 gap and the real-kernel gaps are measured under one engine. This adds an arm and
+removes nothing.
+
+Engine process. vLLM 0.33.0 runs its engine core in a separate process. The evaluator reads GPU memory
+before it loads a model, which initialises CUDA, so that process is spawned instead of forked
+(`VLLM_WORKER_MULTIPROC_METHOD=spawn`, set for the real-kernel image only). The first load test failed
+at model load for this reason, before any generation. Two engine arguments that vLLM 0.33.0 no longer
+accepts (`swap_space`, `disable_async_output_proc`) are passed only to engines that accept them
+(commit `878c968`), so the simulated cells run as before. In real-kernel records `sync_output`
+therefore states the requested setting only.
