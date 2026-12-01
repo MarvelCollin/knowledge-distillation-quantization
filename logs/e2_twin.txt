@@ -1,0 +1,16 @@
+rk_real_dist_w4 vs rk_twin_dist_w4: 312757 matched positions
+  top-1 agreement                                : 307393/312757 (98.3%)
+  rk_real_dist_w4 top-1 token missing from rk_twin_dist_w4 top-20   : 0/312757 (0.0%)
+  mean |logprob difference| of rk_real_dist_w4 top-1 token  : 0.0212
+rk_twin_dist_w4 vs rk_bf16_dist: 312757 matched positions
+  top-1 agreement                                : 253638/312757 (81.1%)
+  rk_twin_dist_w4 top-1 token missing from rk_bf16_dist top-20   : 146/312757 (0.0%)
+  mean |logprob difference| of rk_twin_dist_w4 top-1 token  : 0.3554
+rk_real_dist_w8 vs rk_twin_dist_w8: 312757 matched positions
+  top-1 agreement                                : 308452/312757 (98.6%)
+  rk_real_dist_w8 top-1 token missing from rk_twin_dist_w8 top-20   : 0/312757 (0.0%)
+  mean |logprob difference| of rk_real_dist_w8 top-1 token  : 0.0186
+rk_twin_dist_w8 vs rk_bf16_dist: 312757 matched positions
+  top-1 agreement                                : 306219/312757 (97.9%)
+  rk_twin_dist_w8 top-1 token missing from rk_bf16_dist top-20   : 0/312757 (0.0%)
+  mean |logprob difference| of rk_twin_dist_w8 top-1 token  : 0.0270

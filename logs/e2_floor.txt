@@ -1,0 +1,4 @@
+rk_bf16_dist vs old_bf16_dist: 312757 matched positions
+  top-1 agreement                                : 308499/312757 (98.6%)
+  rk_bf16_dist top-1 token missing from old_bf16_dist top-20   : 0/312757 (0.0%)
+  mean |logprob difference| of rk_bf16_dist top-1 token  : 0.0188
