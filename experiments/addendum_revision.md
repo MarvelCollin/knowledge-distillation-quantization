@@ -365,3 +365,26 @@ verdict. No floor-effect exemption is applied.
 Scoring. A cell with a prediction is "confirmed" if its label matches and "contradicted" otherwise.
 If the bf16 interval does not lie above zero, the experiment is uninformative and no prediction is
 scored.
+
+### 2026-12-01. Second student size: measured step fractions and predictions
+
+Written after the measurement (20:47 UTC) and before any evaluation cell of the 0.5B student. Training
+ran its three epochs (5,283 optimizer steps); the last-epoch checkpoint is evaluated, as on the 1.5B
+track. The mean distillation loss was above zero in every epoch (0.081 in the last, with 28% of
+batches carrying teacher top-k), so the student was distilled and not only fine-tuned.
+
+The update is `kd_delta_rel` = 0.0143 (1.5B general base: 0.0089). At group 128
+(`logs/weightstats_base05b.json`, `logs/cos_ladder_base05b_g128.json`):
+
+| Bits | `noise_rel` | Step fraction | `kd_cos` | Prediction |
+|---|---|---|---|---|
+| 4 | 0.132 | 3.13% | 0.236 | none (between 2.53% and 4.35%) |
+| 6 | 0.0300 | 13.8% | 0.515 | "present" |
+| 8 | 0.0073 | 56.6% | 0.874 | "present" |
+
+Five and seven bits were measured (6.69% and 28.1%) and are not evaluated.
+
+The 4-bit cell falls between the two edges of the rule, carries no prediction and is reported
+descriptively. Only the 6- and 8-bit predictions are scored. Both lie far above the upper edge, so
+their confirmation is weak evidence on its own; a label other than "present" at either contradicts the
+step-fraction account.
