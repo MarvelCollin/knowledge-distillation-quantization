@@ -40,9 +40,10 @@ def main() -> None:
     comp = Path(args.compressed)
     cfg = json.loads((comp / "config.json").read_text())
     wcfg = cfg["quantization_config"]["config_groups"]["group_0"]["weights"]
-    bits, group = wcfg["num_bits"], wcfg["group_size"]
-    if not (wcfg["symmetric"] and wcfg["strategy"] == "group"):
-        raise SystemExit(f"expected a symmetric group scheme, got {wcfg}")
+    bits = wcfg["num_bits"]
+    if not (wcfg["symmetric"] and wcfg["strategy"] in ("group", "channel")):
+        raise SystemExit(f"expected a symmetric group or channel scheme, got {wcfg}")
+    group = wcfg["group_size"] if wcfg["strategy"] == "group" else 0
     qmin, qmax = -(2 ** (bits - 1)), 2 ** (bits - 1) - 1
     levels = qmax - qmin + 1
 
@@ -64,12 +65,13 @@ def main() -> None:
         q = unpack(load_tensor(shard, name + "weight_packed"), bits, [out_f, in_f])
         if q.min().item() < qmin or q.max().item() > qmax:
             raise SystemExit(f"{name}: codes outside [{qmin}, {qmax}]")
-        scale = load_tensor(cidx[name + "weight_scale"], name + "weight_scale").float()
-        real = (q.reshape(out_f, in_f // group, group).float() * scale.unsqueeze(-1)).reshape(out_f, in_f)
+        g = group or in_f
+        scale = load_tensor(cidx[name + "weight_scale"], name + "weight_scale").float().reshape(out_f, in_f // g)
+        real = (q.reshape(out_f, in_f // g, g).float() * scale.unsqueeze(-1)).reshape(out_f, in_f)
         real = real.to(torch.bfloat16)
         w = load_tensor(src[name + "weight"], name + "weight").float()
         sim = int_roundtrip_(w.clone(), bits, group).to(torch.bfloat16).float()
-        wg = w.reshape(out_f, in_f // group, group)
+        wg = w.reshape(out_f, in_f // g, g)
         sim_scale = wg.abs().amax(dim=2).clamp(min=1e-8) / qmax
         sim_codes = (wg / sim_scale.unsqueeze(-1)).round().clamp(qmin, qmax).long()
         rf = real.float()

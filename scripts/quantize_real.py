@@ -45,11 +45,15 @@ def build_calibration(config: dict, tokenizer, n_samples: int, max_len: int) -> 
           f"(requested {n_samples}, {len(passing)} passing traces available)")
     return texts
 
+W8_PER_CHANNEL = {"group_0": {"targets": ["Linear"], "weights": {
+    "num_bits": 8, "type": "int", "symmetric": True, "strategy": "channel"}}}
+
+
 def build_recipe(method: str, bits: int, group_size: int, ignore: list):
-    scheme = f"W{bits}A16"
+    scheme = {"config_groups": W8_PER_CHANNEL} if bits == 8 else {"scheme": f"W{bits}A16"}
     if method == "gptq":
         from llmcompressor.modifiers.quantization import GPTQModifier
-        return GPTQModifier(targets="Linear", scheme=scheme, ignore=ignore)
+        return GPTQModifier(targets="Linear", ignore=ignore, **scheme)
     if method == "awq":
         try:
             from llmcompressor.modifiers.awq import AWQModifier
@@ -58,9 +62,9 @@ def build_recipe(method: str, bits: int, group_size: int, ignore: list):
                 "AWQModifier not found in the installed llm-compressor. Upgrade it, or run "
                 "--method gptq first -- one calibrated method is enough to test the claim."
             ) from e
-        return AWQModifier(targets="Linear", scheme=scheme, ignore=ignore)
+        return AWQModifier(targets="Linear", ignore=ignore, **scheme)
     from llmcompressor.modifiers.quantization import QuantizationModifier
-    return QuantizationModifier(targets="Linear", scheme=scheme, ignore=ignore)
+    return QuantizationModifier(targets="Linear", ignore=ignore, **scheme)
 
 def dir_size_gb(path: Path) -> float:
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) / 1e9
@@ -96,8 +100,9 @@ def main() -> None:
     ap.add_argument("--method", required=True, choices=["gptq", "awq", "rtn"])
     ap.add_argument("--bits", type=int, default=4, choices=[4, 8])
     ap.add_argument("--group-size", type=int, default=128,
-                    help="Informational: the W4A16/W8A16 presets are group-128 symmetric, "
-                         "matching quantize_int8.py. A different value needs a custom scheme.")
+                    help="Informational: 4-bit uses the W4A16 preset (symmetric group-128) and 8-bit "
+                         "a symmetric per-output-channel scheme, matching the defaults of "
+                         "quantize_int8.py. A different value needs a custom scheme.")
     ap.add_argument("--calib-samples", type=int, default=256)
     ap.add_argument("--calib-max-len", type=int, default=2048)
     ap.add_argument("--config", default="config/config.yaml")
@@ -108,8 +113,8 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.group_size != 128:
-        print(f"WARNING: --group-size {args.group_size} is not applied; the {args.bits}-bit "
-              "preset is group-128. Comparability with the RTN grid requires 128.")
+        print(f"WARNING: --group-size {args.group_size} is not applied; 4-bit is group-128 and "
+              "8-bit per output channel.")
 
     try:
         from llmcompressor import oneshot
