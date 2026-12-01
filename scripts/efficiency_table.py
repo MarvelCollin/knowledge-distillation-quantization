@@ -26,7 +26,10 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--num-prompts", type=int, default=len(PROMPTS),
+                    help="1 measures single-request latency; the default is the batch profile")
     args = ap.parse_args()
+    prompts = PROMPTS[: args.num_prompts]
 
     from vllm import LLM, SamplingParams
 
@@ -37,7 +40,7 @@ def main():
 
     params = SamplingParams(temperature=0.6, top_p=0.95, max_tokens=args.max_new_tokens)
     t0 = time.time()
-    outputs = llm.generate(PROMPTS, params, use_tqdm=False)
+    outputs = llm.generate(prompts, params, use_tqdm=False)
     elapsed = time.time() - t0
 
     n_out_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)
@@ -45,15 +48,10 @@ def main():
 
     print()
     print(f"=== efficiency: {args.tag} ({args.model}) ===")
-    print(f"  on-disk safetensors size (bf16) : {disk_gb:.2f} GB")
-    print(f"  weights VRAM                    : see 'model weights take X GiB' in the vLLM log above")
-    print(f"  batch: {len(PROMPTS)} prompts, {n_out_tokens} output tokens in {elapsed:.1f}s")
+    print(f"  on-disk safetensors size        : {disk_gb:.2f} GB")
+    print(f"  weights VRAM                    : see the model loading line in the vLLM log above")
+    print(f"  batch: {len(prompts)} prompts, {n_out_tokens} output tokens in {elapsed:.1f}s")
     print(f"  aggregate throughput             : {toks_per_sec:.0f} tok/s")
-    print()
-    print(f"  theoretical INT8 size (bit-width only) : {disk_gb / 2:.2f} GB")
-    print(f"  theoretical W4 size (bit-width only)   : {disk_gb / 4:.2f} GB")
-    print("  (real compressed-checkpoint throughput/VRAM: blocked by the vLLM 0.6.6 Marlin")
-    print("   runtime defect on this stack -- declared limitation, not measured here)")
 
 if __name__ == "__main__":
     main()
