@@ -326,3 +326,42 @@ seed-1234 draws. The three draws of each cell are analysed with `scripts/revisio
 registered settings (paired bootstrap, 20,000 resamples, seed 12345), the bf16 control as reference, so
 that each real-kernel gap and its difference from the bf16 gap carry an interval under one engine. The
 instruct real-kernel cell stays at one draw, since it has no bf16 control under the new engine.
+The analysis spec is `logs/revision_spec_realkernel.json`.
+
+### 2026-12-01. Second student size: prediction rule
+
+Written while the Qwen2.5-0.5B student was training (started 17:45 UTC), before its update was
+measured and before any evaluation of it. The rule below fixes the predictions; a later entry applies
+it to the measurement, before any evaluation cell of this student runs.
+
+Student. Qwen/Qwen2.5-0.5B distilled with the general-base recipe and teacher cache, untuned, training
+seed 7 (`config/config_general_05b.yaml`, which differs from `config/config_general.yaml` only in the
+student and the output directory).
+
+Measurement. `scripts/analyze_weight_quant.py` gives the update size `kd_delta_rel`
+(`logs/weightstats_base05b.json`); `scripts/cos_ladder.py` gives `noise_rel` and `kd_cos` for 4 to 8
+bits at group 128 (`logs/cos_ladder_base05b_g128.json`). The step fraction at b bits is
+`kd_delta_rel / (sqrt(12) * noise_rel_b)`, as in `scripts/scale_weightstats.py`. On the 1.5B
+general-base track this gives 2.03, 4.35, 8.98, 18.2 and 36.8% for 4 to 8 bits.
+
+Rule. On the 1.5B tracks under this addendum, every cell with a step fraction of 4.35% or more is
+"present" (general base 5 to 8 bits, instruct 6 and 7 bits) and no cell with 2.53% or less is
+"present" (general base 4 bits at group 128, 64 and 32). For each quantized cell of the 0.5B student:
+
+- step fraction 4.35% or more: predicted "present";
+- step fraction 2.53% or less: predicted not "present" ("reversed" or "not detected");
+- in between: no prediction, reported descriptively.
+
+Cells. Original and distilled 0.5B at bf16 and at 4, 6 and 8 bits with group 128, simulated with
+`scripts/quantize_int8.py` and grid-checked with `scripts/probe_quant_grid.py`, three draws at seeds
+1234, 42 and 2026, with the harness and engine settings of the general-base draws above (vLLM 0.6.6,
+76 prompts per call, 48 sequences, synchronous output).
+
+Analysis. `scripts/revision_analysis.py` with its registered settings and
+`logs/revision_spec_e4.json`: labels for every cell, bf16 as reference, interaction for the three
+quantized cells, retention bound at 4 bits. The solved-count verdict is reported beside the test-rate
+verdict. No floor-effect exemption is applied.
+
+Scoring. A cell with a prediction is "confirmed" if its label matches and "contradicted" otherwise.
+If the bf16 interval does not lie above zero, the experiment is uninformative and no prediction is
+scored.
