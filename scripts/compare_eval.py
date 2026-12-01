@@ -277,6 +277,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
         print(f"\n  ✓ Reusing cached results for: {label}  (settings unchanged — not re-running)")
         return cached
 
+    import vllm
     from vllm import LLM, SamplingParams
     from transformers import AutoTokenizer
 
@@ -319,6 +320,10 @@ def evaluate_model(label: str, model_path: str, problems: list,
 
         print(f"  Loading vLLM (gpu_memory_utilization={gpu_mem_util:.2f} "
               f"≈{gpu_mem_util * total_gb:.1f}GB, ceiling={MEM_CEILING_GB:.0f}GB, max_model_len={max_model_len})...")
+        import dataclasses
+        from vllm.engine.arg_utils import EngineArgs
+        engine_fields = {f.name for f in dataclasses.fields(EngineArgs)}
+        legacy = {"swap_space": 16, "disable_async_output_proc": SYNC_OUTPUT}
         llm = None
         try:
             llm = LLM(
@@ -332,8 +337,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
                 max_num_seqs=8 if is_teacher else EVAL_MAX_NUM_SEQS,
                 enable_chunked_prefill=True,
                 max_num_batched_tokens=2048,
-                swap_space=16,
-                disable_async_output_proc=SYNC_OUTPUT,
+                **{k: v for k, v in legacy.items() if k in engine_fields},
             )
 
             formatted_prompts, signatures = build_eval_prompts(
@@ -501,6 +505,7 @@ def evaluate_model(label: str, model_path: str, problems: list,
         "engine_chunk_size": 8 if is_teacher else EVAL_CHUNK_SIZE,
         "engine_max_num_seqs": 8 if is_teacher else EVAL_MAX_NUM_SEQS,
         "sync_output": SYNC_OUTPUT,
+        "vllm_version": vllm.__version__,
     })
 
     gen_cache = _gen_cache_path(label)
