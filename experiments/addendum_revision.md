@@ -279,3 +279,12 @@ at model load for this reason, before any generation. Two engine arguments that 
 accepts (`swap_space`, `disable_async_output_proc`) are passed only to engines that accept them
 (commit `878c968`), so the simulated cells run as before. In real-kernel records `sync_output`
 therefore states the requested setting only.
+
+### 2026-12-01. Real-kernel sampler
+
+Written before any real-kernel cell produced a result. The second load test loaded the 4-bit
+compressed checkpoint on the Marlin kernel and then stopped before any generation: vLLM 0.33.0 picks
+FlashInfer for top-p and top-k sampling, which must be compiled on first use, and the image has no CUDA
+compiler. Real-kernel runs therefore use vLLM's PyTorch top-p and top-k sampler
+(`VLLM_USE_FLASHINFER_SAMPLER=0`, set for the real-kernel image only). Sampling parameters and
+per-request seeds are unchanged; the random streams differ from those of vLLM 0.6.6 in any case.
