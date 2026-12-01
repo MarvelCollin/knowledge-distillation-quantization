@@ -388,3 +388,16 @@ The 4-bit cell falls between the two edges of the rule, carries no prediction an
 descriptively. Only the 6- and 8-bit predictions are scored. Both lie far above the upper edge, so
 their confirmation is weak evidence on its own; a label other than "present" at either contradicts the
 step-fraction account.
+
+### 2026-12-01. Grid diagnostic under the old engine: load error and rerun
+
+The first run of the post hoc grid diagnostic (dequantized twins of the real 4-bit checkpoints under
+vLLM 0.6.6, finished 22:37 UTC) is discarded. The twins were written by transformers 5.10, which stores
+the rotary base under `rope_parameters`; transformers 4.46 in the old image does not read that field
+and fell back to a rotary base of 10,000 instead of 1,000,000. Both arms degenerated (test-case rates
+near 1%, most samples without code), which the queue watcher flagged. The weights are unaffected. Each
+twin's configuration is replaced by the configuration of its source model (original: Qwen/Qwen2.5-1.5B;
+distilled: the general-base distilled checkpoint), the transformers 5.10 file is kept beside it, the
+discarded records are kept outside the record directory, and the cell is rerun with unchanged
+settings. No other cell read a configuration written by transformers 5 under the old image: the
+real-kernel cells and the twin comparison ran under transformers 5.20, which reads the field.
