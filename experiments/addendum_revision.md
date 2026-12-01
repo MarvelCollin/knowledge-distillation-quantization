@@ -288,3 +288,23 @@ FlashInfer for top-p and top-k sampling, which must be compiled on first use, an
 compiler. Real-kernel runs therefore use vLLM's PyTorch top-p and top-k sampler
 (`VLLM_USE_FLASHINFER_SAMPLER=0`, set for the real-kernel image only). Sampling parameters and
 per-request seeds are unchanged; the random streams differ from those of vLLM 0.6.6 in any case.
+
+### 2026-12-01. Post hoc diagnostics for the real-kernel cells
+
+Written after the twin comparison and the real 4-bit general-base cell were read, before any result
+of the two diagnostics below exists. Both are post hoc and are labelled so wherever they are reported.
+
+The real 4-bit cell (one draw, seed 1234) gave test-case rates of 7.32 (original) and 7.13
+(distilled), a gap of -0.19 points; the three simulated 4-bit group-128 draws gave 7.48 to 8.14 and
+4.30 to 4.81. The real cell differs from the simulated ones in the quantizer grid and in the engine,
+so two diagnostics are added.
+
+1. Engine noise floor. The bf16 distilled checkpoint is passed through `scripts/activation_probe.py`
+   under vLLM 0.6.6 and compared with the same checkpoint under vLLM 0.33.0, as a reference size for
+   the twin comparison.
+2. Grid under the old engine. The dequantized bf16 twins of both real 4-bit checkpoints (original and
+   distilled) are evaluated under vLLM 0.6.6 with the settings of the simulated cells, one draw at
+   seed 1234. Against the simulated 4-bit group-128 cell this changes only the quantizer grid; against
+   the real 4-bit cell it changes the engine and the kernel.
+
+The real-kernel cells and their registered reading are unchanged.
