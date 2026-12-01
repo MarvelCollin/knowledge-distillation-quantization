@@ -81,6 +81,7 @@ def compare(tag_a, tag_b):
     agree = 0
     fell_out = 0
     n = 0
+    dlp = 0.0
     for sa in a:
         pb = b_by_idx.get(sa["idx"])
         if pb is None or len(pb) != len(sa["positions"]):
@@ -91,12 +92,15 @@ def compare(tag_a, tag_b):
             n += 1
             if top1_a == top1_b:
                 agree += 1
-            if top1_a not in pb_pos["topk"]:
+            if top1_a in pb_pos["topk"]:
+                dlp += abs(pa_pos["topk"][top1_a] - pb_pos["topk"][top1_a])
+            else:
                 fell_out += 1
 
     print(f"{tag_a} vs {tag_b}: {n} matched positions")
     print(f"  top-1 agreement                                : {agree}/{n} ({agree / max(n,1):.1%})")
     print(f"  {tag_a} top-1 token missing from {tag_b} top-{TOP_K}   : {fell_out}/{n} ({fell_out / max(n,1):.1%})")
+    print(f"  mean |logprob difference| of {tag_a} top-1 token  : {dlp / max(n - fell_out, 1):.4f}")
 
 def _seq_agreement(pos_a, pos_b):
     n = len(pos_a)
