@@ -1,0 +1,128 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "iw6g128": {
+      "gap_test_rate_pts": 4.362859028435339,
+      "ci": [
+        1.589746517521254,
+        7.193327990988367
+      ],
+      "label": "present",
+      "gap_solved_problems": 6.666666666666666,
+      "ci_solved": [
+        0.6666666666666665,
+        13.333333333333332
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128.json",
+          "seed": 1234,
+          "solved_original": 20,
+          "solved_distilled": 28,
+          "only_original": 8,
+          "only_distilled": 16,
+          "mcnemar_p": 0.15158963203430176
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s42.json",
+          "seed": 42,
+          "solved_original": 24,
+          "solved_distilled": 30,
+          "only_original": 6,
+          "only_distilled": 12,
+          "mcnemar_p": 0.237884521484375
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 20,
+          "solved_distilled": 26,
+          "only_original": 6,
+          "only_distilled": 12,
+          "mcnemar_p": 0.237884521484375
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.04210526315789474,
+          "pass_at_5": 0.09392069918385708,
+          "test_rate_all_samples": 0.1908668330894379
+        },
+        "distilled": {
+          "pass_at_1": 0.05584795321637427,
+          "pass_at_5": 0.12177296387822706,
+          "test_rate_all_samples": 0.2303951106137557
+        }
+      }
+    },
+    "iw7g128": {
+      "gap_test_rate_pts": 5.190668847378841,
+      "ci": [
+        2.5899380966548526,
+        7.861911306004025
+      ],
+      "label": "present",
+      "gap_solved_problems": 11.666666666666666,
+      "ci_solved": [
+        5.666666666666666,
+        18.0
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128.json",
+          "seed": 1234,
+          "solved_original": 22,
+          "solved_distilled": 36,
+          "only_original": 7,
+          "only_distilled": 21,
+          "mcnemar_p": 0.012540951371192932
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s42.json",
+          "seed": 42,
+          "solved_original": 22,
+          "solved_distilled": 30,
+          "only_original": 5,
+          "only_distilled": 13,
+          "mcnemar_p": 0.09625244140625
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 19,
+          "solved_distilled": 32,
+          "only_original": 4,
+          "only_distilled": 17,
+          "mcnemar_p": 0.007197380065917969
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.03859649122807018,
+          "pass_at_5": 0.0917386706860391,
+          "test_rate_all_samples": 0.19225847177986286
+        },
+        "distilled": {
+          "pass_at_1": 0.06403508771929824,
+          "pass_at_5": 0.14065174591490384,
+          "test_rate_all_samples": 0.24759691257065794
+        }
+      }
+    }
+  }
+}

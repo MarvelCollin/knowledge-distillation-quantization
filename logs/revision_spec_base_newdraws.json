@@ -1,0 +1,129 @@
+{
+ "cells": {
+  "bf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_base_bf16_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_base_bf16_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_base_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_base_bf16_s2026.json"
+    ]
+   ]
+  },
+  "w4g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w4g128_s2026.json"
+    ]
+   ]
+  },
+  "w5g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w5g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w5g128_s2026.json"
+    ]
+   ]
+  },
+  "w6g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w6g128_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w6g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w6g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w6g128_s2026.json"
+    ]
+   ]
+  },
+  "w7g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w7g128_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w7g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w7g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w7g128_s2026.json"
+    ]
+   ]
+  },
+  "w8g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w8g128_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w8g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w8g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w8g128_s2026.json"
+    ]
+   ]
+  },
+  "w4g64": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g64_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w4g64_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g64_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w4g64_s2026.json"
+    ]
+   ]
+  },
+  "w4g32": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g32_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w4g32_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g32_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_ladder_w4g32_s2026.json"
+    ]
+   ]
+  }
+ },
+ "reference": "bf16",
+ "interaction": [
+  "w4g128",
+  "w5g128",
+  "w6g128",
+  "w7g128",
+  "w8g128",
+  "w4g64",
+  "w4g32"
+ ],
+ "retention": [
+  "w4g128",
+  "w4g64",
+  "w4g32"
+ ],
+ "ladder": [
+  [
+   4,
+   "w4g128"
+  ],
+  [
+   5,
+   "w5g128"
+  ],
+  [
+   6,
+   "w6g128"
+  ],
+  [
+   7,
+   "w7g128"
+  ],
+  [
+   8,
+   "w8g128"
+  ]
+ ]
+}

@@ -49,8 +49,8 @@ reported separately from the original registered analysis.
 | Instruct W6 group-128 | 2 | 1 |
 | Instruct W7 group-128 | 2 | 1 |
 
-- [ ] Base cells completed to three draws
-- [ ] Instruct cells completed to three draws
+- [x] Base cells completed to three draws
+- [x] Instruct cells completed to three draws
 - [ ] Ladder, group-size, threshold and draw-count tables recomputed
 
 ### 1.4 Second student size
@@ -61,12 +61,12 @@ reported separately from the original registered analysis.
 
 ### 1.5 Analyses without generation
 
-- [ ] Interaction test of the gap between bf16 and 4-bit
-- [ ] Trend test of the gap across bit width
-- [ ] Equivalence bounds for every 4-bit gap
+- [x] Interaction test of the gap between bf16 and 4-bit
+- [x] Trend test of the gap across bit width
+- [x] Equivalence bounds for every 4-bit gap
 - [ ] Update size against quantization step for public distilled models at 1.5B, 7B and 14B
 - [x] Rank and sparsity structure of the distillation update
-- [ ] Grid comparison between the two round-to-nearest implementations
+- [x] Grid comparison between the two round-to-nearest implementations
 - [ ] Measured memory figures and the key-value cache footprint
 
 ## 2. Manuscript

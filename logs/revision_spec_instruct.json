@@ -1,0 +1,36 @@
+{
+ "cells": {
+  "iw6g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json"
+    ]
+   ]
+  },
+  "iw7g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "iw6g128": {
+      "gap_test_rate_pts": 4.5020228974778345,
+      "ci": [
+        1.0990785448933595,
+        8.018417820423172
+      ],
+      "label": "present",
+      "gap_solved_problems": 6.0,
+      "ci_solved": [
+        -2.0,
+        14.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w6g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 20,
+          "solved_distilled": 26,
+          "only_original": 6,
+          "only_distilled": 12,
+          "mcnemar_p": 0.237884521484375
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.040350877192982464,
+          "pass_at_5": 0.08771929824561403,
+          "test_rate_all_samples": 0.19099595420504434
+        },
+        "distilled": {
+          "pass_at_1": 0.052631578947368404,
+          "pass_at_5": 0.11403508771929824,
+          "test_rate_all_samples": 0.2233967461478867
+        }
+      }
+    },
+    "iw7g128": {
+      "gap_test_rate_pts": 3.1204269604889388,
+      "ci": [
+        -0.3304148921493248,
+        6.570308368505531
+      ],
+      "label": "not detected",
+      "gap_solved_problems": 13.0,
+      "ci_solved": [
+        4.0,
+        22.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w7g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 19,
+          "solved_distilled": 32,
+          "only_original": 4,
+          "only_distilled": 17,
+          "mcnemar_p": 0.007197380065917969
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.03508771929824563,
+          "pass_at_5": 0.08333333333333333,
+          "test_rate_all_samples": 0.18715675303434623
+        },
+        "distilled": {
+          "pass_at_1": 0.06140350877192981,
+          "pass_at_5": 0.14035087719298245,
+          "test_rate_all_samples": 0.234010501850736
+        }
+      }
+    }
+  }
+}
