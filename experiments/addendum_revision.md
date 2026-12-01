@@ -308,3 +308,21 @@ so two diagnostics are added.
    the real 4-bit cell it changes the engine and the kernel.
 
 The real-kernel cells and their registered reading are unchanged.
+
+### 2026-12-01. Further draws of the real-kernel general-base cells
+
+Written after the real 8-bit cell and the bf16 control under vLLM 0.33.0 were read, before any of the
+draws below exists. Post hoc, labelled so wherever reported.
+
+Under vLLM 0.33.0, one draw at seed 1234, the general-base gaps are +4.95 points at bf16 (original
+14.23, distilled 19.18), +8.13 at 8 bits and -0.19 at 4 bits. The three bf16 draws under vLLM 0.6.6
+gave +6.58 to +11.71. The evaluation prompts and their token ids are identical under both engines
+(checked on all 228 problems for both models), so the difference is the engine or draw-to-draw
+variation, which one draw cannot separate.
+
+The three general-base real-kernel cells (bf16 control, 8 bits per channel, 4 bits group 128) are
+therefore run at seeds 42 and 2026 as well, both arms, under vLLM 0.33.0 with the settings of the
+seed-1234 draws. The three draws of each cell are analysed with `scripts/revision_analysis.py` and its
+registered settings (paired bootstrap, 20,000 resamples, seed 12345), the bf16 control as reference, so
+that each real-kernel gap and its difference from the bf16 gap carry an interval under one engine. The
+instruct real-kernel cell stays at one draw, since it has no bf16 control under the new engine.
