@@ -1,0 +1,21 @@
+{
+  "original": "Qwen/Qwen2.5-Math-7B",
+  "distilled": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "group_size": 128,
+  "summary": {
+    "n_layers": 196,
+    "kd_delta_rel": 0.18174983220513902,
+    "w4": {
+      "noise_rel": 0.12604897066342588,
+      "kd_cos": 0.6904961056270036,
+      "frac_erased": 0.23285692465458696,
+      "step_fraction": 0.41624026755838306
+    },
+    "w8": {
+      "noise_rel": 0.006981702858810218,
+      "kd_cos": 0.9976707102394541,
+      "frac_erased": 0.0082798747985655,
+      "step_fraction": 7.514879727113485
+    }
+  }
+}
