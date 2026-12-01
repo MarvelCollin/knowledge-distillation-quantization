@@ -1,0 +1,21 @@
+{
+  "original": "Qwen/Qwen2.5-14B",
+  "distilled": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "group_size": 128,
+  "summary": {
+    "n_layers": 336,
+    "kd_delta_rel": 0.14975841725714448,
+    "w4": {
+      "noise_rel": 0.12496088385315877,
+      "kd_cos": 0.6160433599098962,
+      "frac_erased": 0.27065778128894774,
+      "step_fraction": 0.345960511204559
+    },
+    "w8": {
+      "noise_rel": 0.0069613892687595495,
+      "kd_cos": 0.9960006832516277,
+      "frac_erased": 0.013275501576680988,
+      "step_fraction": 6.210187304482653
+    }
+  }
+}

@@ -25,10 +25,10 @@ Pre-registered in `experiments/external_replication.md`. Harness, seed and sampl
 
 ### 1.2 Real low-bit kernels
 
-- [ ] Serving spike: compressed 8-bit and 4-bit checkpoints on a current inference engine
-- [ ] Kernel check: compressed checkpoint against its dequantized twin on fixed sequences
-- [ ] Base track, original and distilled, 8-bit and 4-bit, all 228 problems
-- [ ] Instruct track, original and distilled, real round-to-nearest 4-bit
+- [x] Serving spike: compressed 8-bit and 4-bit checkpoints on a current inference engine
+- [x] Kernel check: compressed checkpoint against its dequantized twin on fixed sequences
+- [x] Base track, original and distilled, 8-bit and 4-bit, all 228 problems
+- [x] Instruct track, original and distilled, real round-to-nearest 4-bit
 - [ ] Measured size, memory and throughput for each cell
 
 ### 1.3 Additional draws
@@ -55,8 +55,8 @@ reported separately from the original registered analysis.
 
 ### 1.4 Second student size
 
-- [ ] Train a Qwen2.5-0.5B student with the same recipe
-- [ ] Register the predicted cells from the measured update before any evaluation
+- [x] Train a Qwen2.5-0.5B student with the same recipe
+- [x] Register the predicted cells from the measured update before any evaluation
 - [ ] Evaluate original and distilled at bf16, W4, W6 and W8
 
 ### 1.5 Analyses without generation
@@ -64,7 +64,7 @@ reported separately from the original registered analysis.
 - [x] Interaction test of the gap between bf16 and 4-bit
 - [x] Trend test of the gap across bit width
 - [x] Equivalence bounds for every 4-bit gap
-- [ ] Update size against quantization step for public distilled models at 1.5B, 7B and 14B
+- [x] Update size against quantization step for public distilled models at 1.5B, 7B and 14B
 - [x] Rank and sparsity structure of the distillation update
 - [x] Grid comparison between the two round-to-nearest implementations
 - [ ] Measured memory figures and the key-value cache footprint
