@@ -439,3 +439,17 @@ Analysis. `scripts/revision_analysis.py` with its registered settings and
 `logs/revision_spec_trainseed.json`: single-draw labels, bf16 as reference, interaction at 4 and 8 bits,
 retention bound at 4 bits. If the bf16 interval does not lie above zero, the replicate is
 uninformative. The seed-7 student's seed-2026 draw is reported beside it for comparison.
+
+### 2026-12-02. Second student size: bf16 result and a one-draw 4-bit cell
+
+Written after the three bf16 draws and the first 4-bit draw of the 0.5B student, before any other
+quantized draw of it. The three-draw bf16 gap is +0.80 points [-0.79, +2.47] (solved problems +1.33
+[-2.33, +5.00]), so the gain is not detected and, by the scoring rule above, the experiment is
+uninformative: no prediction is scored.
+
+The first 4-bit draw (seed 1234) gave the original 4.16 and the distilled 0.00 test-case rate, with 89%
+of the distilled samples stopped at the 30,720-token limit; the draw took nine GPU-hours. The 4-bit cell
+carries no prediction, and no draw can change a scored outcome, so its two remaining draws are not run
+and the time goes to the training-seed replicate. The 4-bit cell is reported as one draw, descriptively,
+and `logs/revision_spec_e4.json` lists only that draw for it. The 6-, 8- and 5-bit cells run as
+registered, three draws each, and are reported descriptively.

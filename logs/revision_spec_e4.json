@@ -21,14 +21,6 @@
     [
      "Student_original_Qwen2.5-0.5B_e4_w4g128_s1234.json",
      "Student_distilled_Qwen2.5-0.5B_e4_w4g128_s1234.json"
-    ],
-    [
-     "Student_original_Qwen2.5-0.5B_e4_w4g128_s42.json",
-     "Student_distilled_Qwen2.5-0.5B_e4_w4g128_s42.json"
-    ],
-    [
-     "Student_original_Qwen2.5-0.5B_e4_w4g128_s2026.json",
-     "Student_distilled_Qwen2.5-0.5B_e4_w4g128_s2026.json"
     ]
    ]
   },
