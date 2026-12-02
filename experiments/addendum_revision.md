@@ -401,3 +401,14 @@ distilled: the general-base distilled checkpoint), the transformers 5.10 file is
 discarded records are kept outside the record directory, and the cell is rerun with unchanged
 settings. No other cell read a configuration written by transformers 5 under the old image: the
 real-kernel cells and the twin comparison ran under transformers 5.20, which reads the field.
+
+### 2026-12-02. Second student size: a 5-bit cell
+
+Written after the 0.5B measurement and before any evaluation cell of the 0.5B student exists. The
+registered 4-bit cell carries no prediction and the 6- and 8-bit predictions lie far above the upper
+edge of the rule, so they test it weakly. A 5-bit group-128 cell is added: its step fraction is 6.69%,
+1.5 times the upper edge, so the rule predicts "present". It runs with the same three seeds, quantizer,
+grid check, harness and settings as the other 0.5B cells, after the queued cells, and enters the
+analysis like them (`logs/revision_spec_e4.json`: label, interaction). It is scored by the rule; a
+label other than "present" contradicts the step-fraction account. The choice to add it was made after
+the measurement, so it is reported as added after measurement, beside the registered cells.

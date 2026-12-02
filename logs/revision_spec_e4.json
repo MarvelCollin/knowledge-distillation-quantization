@@ -32,6 +32,22 @@
     ]
    ]
   },
+  "w5g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-0.5B_e4_w5g128_s1234.json",
+     "Student_distilled_Qwen2.5-0.5B_e4_w5g128_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-0.5B_e4_w5g128_s42.json",
+     "Student_distilled_Qwen2.5-0.5B_e4_w5g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-0.5B_e4_w5g128_s2026.json",
+     "Student_distilled_Qwen2.5-0.5B_e4_w5g128_s2026.json"
+    ]
+   ]
+  },
   "w6g128": {
    "draws": [
     [
@@ -68,6 +84,7 @@
  "reference": "bf16",
  "interaction": [
   "w4g128",
+  "w5g128",
   "w6g128",
   "w8g128"
  ],
