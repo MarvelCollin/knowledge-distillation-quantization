@@ -412,3 +412,30 @@ grid check, harness and settings as the other 0.5B cells, after the queued cells
 analysis like them (`logs/revision_spec_e4.json`: label, interaction). It is scored by the rule; a
 label other than "present" contradicts the step-fraction account. The choice to add it was made after
 the measurement, so it is reported as added after measurement, beside the registered cells.
+
+### 2026-12-02. Second training seed of the general-base student
+
+Written before the student below is trained. A reviewer names shared seeds as a confound, and every
+quantized cell of the general-base track uses the training-seed-7 checkpoint, so intervals cover
+problems and decoding but not training. The general-base student is trained once more with the same
+recipe, teacher cache and configuration at training seed 101 (`scripts/train.py --seed 101`; the
+seed also sets data order and the validation split), and its last-epoch checkpoint is evaluated.
+
+Measurement and prediction. Its update is measured as in the 0.5B entry above
+(`logs/weightstats_base_s101.json`, `logs/cos_ladder_base_s101_g128.json`), by the queue, after
+training and before its first evaluation; the queue log timestamps both. The 0.5B rule (4.35% or more:
+"present"; 2.53% or less: not "present"; between: no prediction) is applied mechanically to the
+4- and 8-bit step fractions. The paper's claim at 4 bits group 128 is also tested directly: the gain
+is predicted not "present" at 4 bits and "present" at bf16 and 8 bits.
+
+Cells. Distilled arm only, at bf16 and at 4 and 8 bits with group 128 (simulated with
+`scripts/quantize_int8.py`, grid-checked), one draw at decoding seed 2026, with the settings of the
+three-draw cells. The original arm does not depend on the training seed: each cell is paired with the
+seed-2026 original-arm record of the same precision from the three-draw cells (`base_bf16_s2026`,
+`ladder_w4g128_s2026`, `ladder_w8g128_s2026`), which already exist and were generated with the same
+settings.
+
+Analysis. `scripts/revision_analysis.py` with its registered settings and
+`logs/revision_spec_trainseed.json`: single-draw labels, bf16 as reference, interaction at 4 and 8 bits,
+retention bound at 4 bits. If the bf16 interval does not lie above zero, the replicate is
+uninformative. The seed-7 student's seed-2026 draw is reported beside it for comparison.
