@@ -440,9 +440,6 @@ def evaluate_model(label: str, model_path: str, problems: list,
             llm = None
             del tokenizer
             tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-            for _ in range(3):
-                gc.collect()
-            torch.cuda.empty_cache()
             time.sleep(2)
 
     if gen_grid is None or any(g is None for g in gen_grid):

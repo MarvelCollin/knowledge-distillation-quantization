@@ -51,12 +51,12 @@ def cleanup_vllm(llm_obj):
 
     for _ in range(3):
         gc.collect()
-    torch.cuda.synchronize()
-    torch.cuda.empty_cache()
     try:
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
         torch.cuda.ipc_collect()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"  CUDA cleanup warning: {exc}")
 
 
 def wait_for_gpu_freed(target_free_gb, max_retries=5, retry_sleep=3.0):
