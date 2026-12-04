@@ -503,3 +503,27 @@ precision.
 The single-draw seed-101 predictions stay scored as they were. The three-draw labels are reported
 beside them; if a label differs from the single-draw label, both are stated. Every result is reported
 whatever it shows, and no further draw is added to these cells.
+
+### 2026-12-04. A test that separates step fraction from quantization noise: instruct track at 5 bits
+
+Written before any instruct-track 5-bit cell exists. Within one student, the step fraction and the
+relative quantization noise both change with bit width, so the base-track ladder cannot tell whether
+the gain is lost because the update is small against the step or because 4-bit noise is large.
+The instruct-track update is about half the base-track update, so at 5 bits with group size 128 its
+step fraction is 2.21% (`logs/cos_ladder_instruct_g128.json`, `logs/weightstats_instruct.json`),
+inside the region where every base-track cell is not present (2.53% or less), while its relative
+quantization noise is that of the base-track 5-bit cell (0.0598 against 0.0592), where the gain is
+present.
+
+Predictions, fixed now:
+- Step-fraction account (the 0.5B rule): 2.21% is 2.53% or less, so the instruct 5-bit gap is not
+  "present" ("reversed" or "not detected").
+- Noise-level alternative: the noise matches the base 5-bit cell, so the gap is "present".
+A "present" label contradicts the step-fraction account and supports the noise-level alternative.
+
+Cells: instruct track, original and distilled arms quantized at 5 bits with group size 128 by
+`scripts/quantize_int8.py`, grid-checked, three draws at seeds 1234, 42 and 2026 (cells
+`iladder_w5g128`, `iladder_w5g128_s42`, `iladder_w5g128_s2026`), vLLM 0.6.6 with the settings of the
+three-draw cells. Analysis: `scripts/revision_analysis.py` with its registered settings and
+`logs/revision_spec_instruct_w5.json` (label, interaction against the single instruct bf16 draw).
+The result is reported whatever it shows.

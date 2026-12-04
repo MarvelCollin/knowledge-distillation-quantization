@@ -1,0 +1,32 @@
+{
+ "cells": {
+  "ibf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct.json"
+    ]
+   ]
+  },
+  "iw5g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s2026.json"
+    ]
+   ]
+  }
+ },
+ "reference": "ibf16",
+ "interaction": [
+  "iw5g128"
+ ]
+}
