@@ -1,6 +1,6 @@
 {
   "source": "outputs/final_last",
-  "compressed": "/mnt/kolin1/rkckpt/ins_dist_w4",
+  "compressed": "rkckpt/ins_dist_w4",
   "bits": 4,
   "group_size": 128,
   "linear_layers": 196,

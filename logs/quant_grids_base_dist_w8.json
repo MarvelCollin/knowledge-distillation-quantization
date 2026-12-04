@@ -1,6 +1,6 @@
 {
   "source": "outputs_general_v2/final_last",
-  "compressed": "/mnt/kolin1/rkckpt/base_dist_w8",
+  "compressed": "rkckpt/base_dist_w8",
   "bits": 8,
   "group_size": 0,
   "linear_layers": 196,
@@ -533,5 +533,5 @@
   ],
   "levels_used_real": 256,
   "levels_used_sim": 255,
-  "twin": "/mnt/kolin1/rkckpt/twin_base_dist_w8"
+  "twin": "rkckpt/twin_base_dist_w8"
 }

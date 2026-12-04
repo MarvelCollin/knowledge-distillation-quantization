@@ -1,6 +1,6 @@
 {
   "source": "Qwen/Qwen2.5-1.5B",
-  "compressed": "/mnt/kolin1/rkckpt/base_orig_w4",
+  "compressed": "rkckpt/base_orig_w4",
   "bits": 4,
   "group_size": 128,
   "linear_layers": 196,
@@ -53,5 +53,5 @@
   ],
   "levels_used_real": 16,
   "levels_used_sim": 15,
-  "twin": "/mnt/kolin1/rkckpt/twin_base_orig_w4"
+  "twin": "rkckpt/twin_base_orig_w4"
 }
