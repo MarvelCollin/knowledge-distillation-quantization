@@ -470,3 +470,13 @@ Together with the direct test registered above, the predictions are: the gain is
 and at 8 bits and not "present" at 4 bits. Each single-draw cell is scored "confirmed" if its label
 matches and "contradicted" otherwise; if the bf16 interval does not lie above zero, the replicate is
 uninformative and no prediction is scored.
+
+### 2026-12-04. Post hoc analyses for the manuscript
+
+Written after every registered result above was read. Both analyses below are post hoc and are
+labelled so wherever reported. They use `scripts/revision_analysis.py` with its registered settings.
+
+1. Instruct-track interaction at 4 bits: the bf16 record (seed 1234) as reference and the two
+   simulated 4-bit draws of the first submission (one original-arm record paired with each distilled
+   draw), `logs/revision_spec_instruct_int4_posthoc.json`.
+2. Interval for the single instruct real-kernel 4-bit draw, `logs/revision_spec_rkins.json`.

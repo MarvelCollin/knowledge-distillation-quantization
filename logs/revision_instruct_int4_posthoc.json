@@ -1,0 +1,111 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "ibf16": {
+      "gap_test_rate_pts": 9.021261943703193,
+      "ci": [
+        5.156547083311933,
+        12.990472156747806
+      ],
+      "label": "present",
+      "gap_solved_problems": 14.0,
+      "ci_solved": [
+        6.0,
+        23.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct.json",
+          "seed": 1234,
+          "solved_original": 22,
+          "solved_distilled": 36,
+          "only_original": 3,
+          "only_distilled": 17,
+          "mcnemar_p": 0.0025768280029296875
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.04122807017543861,
+          "pass_at_5": 0.09649122807017543,
+          "test_rate_all_samples": 0.19269174485667556
+        },
+        "distilled": {
+          "pass_at_1": 0.0824561403508772,
+          "pass_at_5": 0.15789473684210525,
+          "test_rate_all_samples": 0.25919772746836534
+        }
+      }
+    },
+    "iint4": {
+      "gap_test_rate_pts": -0.43470775587501076,
+      "ci": [
+        -4.221193901624908,
+        3.3068747337614823
+      ],
+      "label": "not detected",
+      "gap_solved_problems": -1.0,
+      "ci_solved": [
+        -8.0,
+        6.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 2,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_int4.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_int4.json",
+          "seed": 1234,
+          "solved_original": 21,
+          "solved_distilled": 17,
+          "only_original": 9,
+          "only_distilled": 5,
+          "mcnemar_p": 0.4239501953125
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_int4.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_int4_s42.json",
+          "seed": 42,
+          "solved_original": 21,
+          "solved_distilled": 23,
+          "only_original": 8,
+          "only_distilled": 10,
+          "mcnemar_p": 0.8145294189453125
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.03596491228070177,
+          "pass_at_5": 0.07999164578111949,
+          "test_rate_all_samples": 0.17515709735732116
+        },
+        "distilled": {
+          "pass_at_1": 0.039473684210526314,
+          "pass_at_5": 0.08730158730158732,
+          "test_rate_all_samples": 0.17269518808642506
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 9.455969699578203,
+        "ci": [
+          3.5416809912978855,
+          15.470046356762076
+        ],
+        "label": "reduced"
+      },
+      "retention_bound": {
+        "p95_gap_minus_half_reference": -1.1509514723379328,
+        "smallest_fraction_excluded": 0.341,
+        "label": "not detected; under half the reference gain"
+      }
+    }
+  }
+}

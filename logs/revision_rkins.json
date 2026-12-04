@@ -1,0 +1,49 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "rk_ins_w4g128": {
+      "gap_test_rate_pts": 2.233795299991392,
+      "ci": [
+        -1.7640212744369057,
+        6.246025631393165
+      ],
+      "label": "not detected",
+      "gap_solved_problems": 9.0,
+      "ci_solved": [
+        1.0,
+        18.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+          "seed": 1234,
+          "solved_original": 16,
+          "solved_distilled": 25,
+          "only_original": 5,
+          "only_distilled": 14,
+          "mcnemar_p": 0.063568115234375
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.03333333333333333,
+          "pass_at_5": 0.07017543859649122,
+          "test_rate_all_samples": 0.1689162434363433
+        },
+        "distilled": {
+          "pass_at_1": 0.0412280701754386,
+          "pass_at_5": 0.10964912280701754,
+          "test_rate_all_samples": 0.17387449427563054
+        }
+      }
+    }
+  }
+}

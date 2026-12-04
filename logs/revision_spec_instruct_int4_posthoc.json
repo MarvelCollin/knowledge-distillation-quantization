@@ -1,0 +1,3 @@
+{"cells":{"ibf16":{"draws":[["Student_original_Qwen2.5-Coder-1.5B-Instruct.json","Student_distilled_Qwen2.5-Coder-1.5B-Instruct.json"]]},
+"iint4":{"draws":[["Student_original_Qwen2.5-Coder-1.5B-Instruct_int4.json","Student_distilled_Qwen2.5-Coder-1.5B-Instruct_int4.json"],["Student_original_Qwen2.5-Coder-1.5B-Instruct_int4.json","Student_distilled_Qwen2.5-Coder-1.5B-Instruct_int4_s42.json"]]}},
+"reference":"ibf16","interaction":["iint4"],"retention":["iint4"]}

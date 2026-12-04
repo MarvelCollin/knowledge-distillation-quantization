@@ -8,9 +8,9 @@ W4A16 group 128), served with vLLM's Marlin kernel.
 
 | Checkpoint | On disk | Weights in GPU memory | Batch 1, tok/s | Batch 24, per request, tok/s | Batch 24, aggregate, tok/s |
 |---|---|---|---|---|---|
-| bf16 | 2.88 GB | 2.91 GiB | 198.5 | 158.3 | 3,799 |
-| W8A16 per channel | 1.66 GB | 1.69 GiB | 282.7 | 212.6 | 5,102 |
-| W4A16 group 128 | 1.06 GB | 1.10 GiB | 363.7 | 233.2 | 5,596 |
+| bf16 | 2.88 GiB | 2.91 GiB | 198.5 | 158.3 | 3,799 |
+| W8A16 per channel | 1.66 GiB | 1.69 GiB | 282.7 | 212.6 | 5,102 |
+| W4A16 group 128 | 1.06 GiB | 1.10 GiB | 363.7 | 233.2 | 5,596 |
 
 Batch 24: 24 prompts, 12,288 output tokens, medians 3.23 s (bf16), 2.41 s (W8), 2.20 s (W4).
 Batch 1: medians 2.58 s, 1.81 s, 1.41 s.
