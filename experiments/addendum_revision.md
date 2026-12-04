@@ -453,3 +453,20 @@ carries no prediction, and no draw can change a scored outcome, so its two remai
 and the time goes to the training-seed replicate. The 4-bit cell is reported as one draw, descriptively,
 and `logs/revision_spec_e4.json` lists only that draw for it. The 6-, 8- and 5-bit cells run as
 registered, three draws each, and are reported descriptively.
+
+### 2026-12-04. Second training seed: measured step fractions and predictions
+
+Written after the seed-101 student was trained and measured (queue log: training done 11:48 UTC
+2026-12-03, measurement done 11:51 UTC) and after its three cells ran, but before any of their records
+was read. The update is `kd_delta_rel` = 0.0087 (training seed 7: 0.0089). At group 128
+(`logs/weightstats_base_s101.json`, `logs/cos_ladder_base_s101_g128.json`):
+
+| Bits | `noise_rel` | Step fraction | `kd_cos` | Prediction by the 0.5B rule |
+|---|---|---|---|---|
+| 4 | 0.127 | 1.99% | 0.194 | not "present" |
+| 8 | 0.0070 | 36.1% | 0.802 | "present" |
+
+Together with the direct test registered above, the predictions are: the gain is "present" at bf16
+and at 8 bits and not "present" at 4 bits. Each single-draw cell is scored "confirmed" if its label
+matches and "contradicted" otherwise; if the bf16 interval does not lie above zero, the replicate is
+uninformative and no prediction is scored.
