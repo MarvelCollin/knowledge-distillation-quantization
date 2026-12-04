@@ -480,3 +480,26 @@ labelled so wherever reported. They use `scripts/revision_analysis.py` with its 
    simulated 4-bit draws of the first submission (one original-arm record paired with each distilled
    draw), `logs/revision_spec_instruct_int4_posthoc.json`.
 2. Interval for the single instruct real-kernel 4-bit draw, `logs/revision_spec_rkins.json`.
+
+### 2026-12-04. Further draws: instruct real-kernel cell and second training seed
+
+Written before any of the draws below exists. Post hoc, labelled so wherever reported. Both additions
+answer the two thinnest cells of the revision: the instruct-track real-kernel 4-bit cell rests on one
+draw without a bfloat16 control under its engine, and the second training seed rests on one draw per
+precision.
+
+1. Instruct track, real kernels (vLLM 0.33.0, the real-kernel image and settings of the general-base
+   real-kernel cells, `config/config.yaml`): a bfloat16 control, both arms, at decoding seeds 1234, 42
+   and 2026 (cells `rk_ins_bf16`, `rk_ins_bf16_s42`, `rk_ins_bf16_s2026`), and the 4-bit group-128
+   compressed cell at seeds 42 and 2026 (`rk_ins_w4g128_s42`, `rk_ins_w4g128_s2026`), joining the
+   existing seed-1234 draw. Analysis: `logs/revision_spec_rkins3.json`, bfloat16 control as reference,
+   interaction and retention bound for the 4-bit cell.
+2. Second training seed (seed 101), distilled arm only, at decoding seeds 1234 and 42, at bfloat16 and
+   at 4 and 8 bits with group size 128 (simulated with `scripts/quantize_int8.py`, grid-checked),
+   paired with the original-arm records of the same seed and precision used by the seed-7 three-draw
+   cells. Analysis: `logs/revision_spec_trainseed3.json`, same quantities as
+   `logs/revision_spec_trainseed.json`, now over three draws.
+
+The single-draw seed-101 predictions stay scored as they were. The three-draw labels are reported
+beside them; if a label differs from the single-draw label, both are stated. Every result is reported
+whatever it shows, and no further draw is added to these cells.

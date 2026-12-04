@@ -1,0 +1,43 @@
+{
+ "cells": {
+  "rk_ins_bf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_bf16_s2026.json"
+    ]
+   ]
+  },
+  "rk_ins_w4g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json"
+    ]
+   ]
+  }
+ },
+ "reference": "rk_ins_bf16",
+ "interaction": [
+  "rk_ins_w4g128"
+ ],
+ "retention": [
+  "rk_ins_w4g128"
+ ]
+}
