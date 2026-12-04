@@ -29,7 +29,7 @@ Pre-registered in `experiments/external_replication.md`. Harness, seed and sampl
 - [x] Kernel check: compressed checkpoint against its dequantized twin on fixed sequences
 - [x] Base track, original and distilled, 8-bit and 4-bit, all 228 problems
 - [x] Instruct track, original and distilled, real round-to-nearest 4-bit
-- [ ] Measured size, memory and throughput for each cell
+- [x] Measured size, memory and throughput for each cell
 
 ### 1.3 Additional draws
 
@@ -57,7 +57,7 @@ reported separately from the original registered analysis.
 
 - [x] Train a Qwen2.5-0.5B student with the same recipe
 - [x] Register the predicted cells from the measured update before any evaluation
-- [ ] Evaluate original and distilled at bf16, W4, W6 and W8
+- [x] Evaluate original and distilled at bf16, W4, W6 and W8
 
 ### 1.5 Analyses without generation
 

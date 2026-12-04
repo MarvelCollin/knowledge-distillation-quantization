@@ -1,0 +1,148 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "ts_bf16": {
+      "gap_test_rate_pts": 9.1116467246277,
+      "ci": [
+        5.139789933814659,
+        13.218136935617828
+      ],
+      "label": "present",
+      "gap_solved_problems": 11.0,
+      "ci_solved": [
+        2.0,
+        21.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_base_bf16_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_bf16_s2026.json",
+          "seed": 2026,
+          "solved_original": 15,
+          "solved_distilled": 26,
+          "only_original": 7,
+          "only_distilled": 18,
+          "mcnemar_p": 0.043285250663757324
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.02280701754385965,
+          "pass_at_5": 0.06578947368421052,
+          "test_rate_all_samples": 0.1327881552896617
+        },
+        "distilled": {
+          "pass_at_1": 0.04999999999999999,
+          "pass_at_5": 0.11403508771929824,
+          "test_rate_all_samples": 0.21321339416372556
+        }
+      }
+    },
+    "ts_w4g128": {
+      "gap_test_rate_pts": -2.599638460876302,
+      "ci": [
+        -5.664779156570353,
+        0.43386683361802514
+      ],
+      "label": "not detected",
+      "gap_solved_problems": -5.0,
+      "ci_solved": [
+        -10.0,
+        0.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 9,
+          "solved_distilled": 4,
+          "only_original": 6,
+          "only_distilled": 1,
+          "mcnemar_p": 0.125
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.007894736842105262,
+          "pass_at_5": 0.039473684210526314,
+          "test_rate_all_samples": 0.07108547817853146
+        },
+        "distilled": {
+          "pass_at_1": 0.0043859649122807015,
+          "pass_at_5": 0.017543859649122806,
+          "test_rate_all_samples": 0.05164844624257554
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 11.711285185504003,
+        "ci": [
+          6.364546898898683,
+          17.166369560798355
+        ],
+        "label": "reduced"
+      },
+      "retention_bound": {
+        "p95_gap_minus_half_reference": -3.925363467957227,
+        "smallest_fraction_excluded": 0.0,
+        "label": "not detected; under half the reference gain"
+      }
+    },
+    "ts_w8g128": {
+      "gap_test_rate_pts": 8.504777481277438,
+      "ci": [
+        4.552695772113125,
+        12.585507284363953
+      ],
+      "label": "present",
+      "gap_solved_problems": 9.0,
+      "ci_solved": [
+        -1.0,
+        19.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w8g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_w8g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 15,
+          "solved_distilled": 24,
+          "only_original": 8,
+          "only_distilled": 17,
+          "mcnemar_p": 0.10775214433670044
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.021929824561403508,
+          "pass_at_5": 0.06578947368421052,
+          "test_rate_all_samples": 0.12269088404923818
+        },
+        "distilled": {
+          "pass_at_1": 0.04824561403508771,
+          "pass_at_5": 0.10526315789473684,
+          "test_rate_all_samples": 0.2009899285529827
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 0.6068692433502623,
+        "ci": [
+          -3.8986549570367757,
+          5.271633767091597
+        ],
+        "label": "not distinguishable from the reference gain"
+      }
+    }
+  }
+}
