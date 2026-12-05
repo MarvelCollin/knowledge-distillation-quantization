@@ -591,3 +591,12 @@ solved-count gap is +1.67 [-4.33, +8.00], "not detected"; the interaction with t
 gap is +6.0 [+1.3, +10.8], "reduced". Scored as registered: the step-fraction prediction (not
 "present" at 2.21%) is contradicted, and the noise-level alternative is supported. The result is
 reported as such; the step-fraction band is not used as a predictor across tracks.
+
+### 2026-12-05. Seed 101 at three draws: outcome
+
+Written after `logs/revision_trainseed3.json` was produced with the registered settings. The two
+further draws per cell were added after the single-draw labels were scored, so the three-draw labels
+are reported beside, not instead of, the scored ones. bfloat16 +9.78 [+6.84, +12.86] points,
+"present"; 8 bits +10.60 [+7.87, +13.43], "present", interaction -0.8 [-3.4, +1.8]; 4 bits -2.41
+[-4.00, -0.83], "reversed", interaction +12.2 [+8.4, +16.1], "reduced". All three agree with the
+registered predictions.
