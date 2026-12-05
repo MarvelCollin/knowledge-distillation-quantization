@@ -199,10 +199,13 @@ def main():
                                                  require_passing=require_passing,
                                                  include_short_cot=not args.onpolicy)
 
+    master_dtype = torch.float32 if config["training"].get("master_dtype", "bfloat16") == "float32" else torch.bfloat16
     student = StudentModel(
         model_name=args.init_from or config["student"]["model_name"],
         max_length=config["student"]["max_length"],
+        master_dtype=master_dtype,
     )
+    print(f"Master weights: {master_dtype}")
     student.to(device)
 
     if config["training"].get("qat", False):

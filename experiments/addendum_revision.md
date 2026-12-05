@@ -541,3 +541,31 @@ on the GPU, but memory pressure can change scheduling and preemption, so the rec
 overlapping cells are discarded unread (kept outside the record directory) and both cells are rerun
 in full. The cell launcher now waits for GPU memory to be released instead of aborting, and the
 cells run in one sequential queue. Nothing else changes.
+
+### 2026-12-05. A student trained with float32 master weights
+
+Written before the student below is trained. Every student so far was trained with bfloat16 master
+weights (`src/student/model.py`), and `logs/update_precision_{base,instruct}.json` show what that does:
+50% of the general-base weights and 66% of the instruct weights are bit-identical after training,
+and weights above 2^-6 in magnitude almost never change, because an update step at this learning
+rate is below half a bfloat16 unit in the last place for them. The measured update, and so the step
+fraction, may therefore be a property of bfloat16 training rather than of distillation.
+
+The general-base student is trained again with the same recipe, teacher cache, data and training
+seed 7, changing only the master precision: float32 weights and optimizer updates, bfloat16
+computation for the forward pass and the loss (`training.master_dtype: float32` in
+`config/config_general_fp32.yaml`). The final weights are stored in bfloat16, like every other
+checkpoint, so they are served and quantized exactly as the other cells.
+
+Measurement and prediction. After training and before any evaluation, the update is measured as in
+the 0.5B entry (`logs/weightstats_base_fp32.json`, `logs/cos_ladder_base_fp32_g128.json`) together
+with `logs/update_precision_base_fp32.json`, and the 0.5B rule (4.35% or more: "present"; 2.53% or
+less: not "present"; in between: no prediction) is applied mechanically to the 4- and 8-bit step
+fractions in a dated entry written before any of its cells is read.
+
+Cells. Distilled arm only, at bfloat16 and at 4 and 8 bits with group size 128 (simulated with
+`scripts/quantize_int8.py`, grid-checked), three draws at decoding seeds 1234, 42 and 2026, paired
+with the seed-7 original-arm records of the same seed and precision, with the settings of the
+three-draw cells. Analysis: `logs/revision_spec_fp32.json`, same quantities as
+`logs/revision_spec_trainseed3.json`. If the bfloat16 interval does not lie above zero, the
+experiment is uninformative. Every result is reported whatever it shows.

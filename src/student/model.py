@@ -3,30 +3,38 @@ import torch.nn as nn
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 class StudentModel(nn.Module):
-    def __init__(self, model_name: str, max_length: int):
+    def __init__(self, model_name: str, max_length: int, master_dtype: torch.dtype = torch.bfloat16):
         super().__init__()
         self.max_length = max_length
+        self.fp32_master = master_dtype == torch.float32
         self.tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
         self.model = AutoModelForCausalLM.from_pretrained(
             model_name,
-            torch_dtype=torch.bfloat16,
+            torch_dtype=master_dtype,
             attn_implementation="sdpa",
             trust_remote_code=True,
         )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
+    def _amp(self):
+        return torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.fp32_master)
+
     def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-        outputs = self.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
-        return outputs.logits
+        with self._amp():
+            outputs = self.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
+        return outputs.logits.to(torch.bfloat16) if self.fp32_master else outputs.logits
 
     def forward_hidden(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-        outputs = self.model.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
-        return outputs.last_hidden_state
+        with self._amp():
+            outputs = self.model.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
+        hidden = outputs.last_hidden_state
+        return hidden.to(torch.bfloat16) if self.fp32_master else hidden
 
     @property
     def lm_head_weight(self) -> torch.Tensor:
-        return self.model.get_output_embeddings().weight
+        weight = self.model.get_output_embeddings().weight
+        return weight.to(torch.bfloat16) if self.fp32_master else weight
 
     def save(self, path: str) -> None:
         from src.distillation.qat import apply_qat, qat_spec, remove_qat
@@ -34,7 +42,15 @@ class StudentModel(nn.Module):
         spec = qat_spec(self.model)
         if spec:
             remove_qat(self.model)
-        self.model.save_pretrained(path)
+        if self.fp32_master:
+            state = {k: v.to(torch.bfloat16) for k, v in self.model.state_dict().items()}
+            if self.model.config.tie_word_embeddings:
+                state.pop("lm_head.weight", None)
+            self.model.config.torch_dtype = torch.bfloat16
+            self.model.save_pretrained(path, state_dict=state)
+            self.model.config.torch_dtype = torch.float32
+        else:
+            self.model.save_pretrained(path)
         self.tokenizer.save_pretrained(path)
         if spec:
             apply_qat(self.model, **spec)
