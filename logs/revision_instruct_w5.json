@@ -1,0 +1,116 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "ibf16": {
+      "gap_test_rate_pts": 9.021261943703193,
+      "ci": [
+        5.156547083311933,
+        12.990472156747806
+      ],
+      "label": "present",
+      "gap_solved_problems": 14.0,
+      "ci_solved": [
+        6.0,
+        23.0
+      ],
+      "label_solved": "present",
+      "n_draws": 1,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct.json",
+          "seed": 1234,
+          "solved_original": 22,
+          "solved_distilled": 36,
+          "only_original": 3,
+          "only_distilled": 17,
+          "mcnemar_p": 0.0025768280029296875
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.04122807017543861,
+          "pass_at_5": 0.09649122807017543,
+          "test_rate_all_samples": 0.19269174485667556
+        },
+        "distilled": {
+          "pass_at_1": 0.0824561403508772,
+          "pass_at_5": 0.15789473684210525,
+          "test_rate_all_samples": 0.25919772746836534
+        }
+      }
+    },
+    "iw5g128": {
+      "gap_test_rate_pts": 3.022868784252963,
+      "ci": [
+        0.29038075540188035,
+        5.802552977847379
+      ],
+      "label": "present",
+      "gap_solved_problems": 1.6666666666666665,
+      "ci_solved": [
+        -4.333333333333333,
+        7.999999999999999
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128.json",
+          "seed": 1234,
+          "solved_original": 22,
+          "solved_distilled": 24,
+          "only_original": 9,
+          "only_distilled": 11,
+          "mcnemar_p": 0.8238029479980469
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s42.json",
+          "seed": 42,
+          "solved_original": 25,
+          "solved_distilled": 24,
+          "only_original": 9,
+          "only_distilled": 8,
+          "mcnemar_p": 1.0
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_iladder_w5g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 23,
+          "solved_distilled": 27,
+          "only_original": 8,
+          "only_distilled": 12,
+          "mcnemar_p": 0.5034446716308594
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.044736842105263165,
+          "pass_at_5": 0.10241366820314193,
+          "test_rate_all_samples": 0.19605750193681673
+        },
+        "distilled": {
+          "pass_at_1": 0.05818713450292397,
+          "pass_at_5": 0.11327707380338962,
+          "test_rate_all_samples": 0.21941694642908383
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 5.99839315945023,
+        "ci": [
+          1.3327988033448672,
+          10.841648772640474
+        ],
+        "label": "reduced"
+      }
+    }
+  }
+}

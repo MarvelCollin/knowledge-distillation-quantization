@@ -582,3 +582,12 @@ They use `scripts/revision_analysis.py` with its registered settings.
    `logs/revision_spec_ext_interaction_posthoc.json`.
 3. Precision of the bfloat16-trained updates, `scripts/update_precision.py`,
    `logs/update_precision_{base,instruct}.json`.
+
+### 2026-12-05. Instruct 5-bit test: outcome
+
+Written after the three instruct 5-bit draws were analysed with the registered settings
+(`logs/revision_instruct_w5.json`). The test-rate gap is +3.02 [+0.29, +5.80] points, "present"; the
+solved-count gap is +1.67 [-4.33, +8.00], "not detected"; the interaction with the instruct bfloat16
+gap is +6.0 [+1.3, +10.8], "reduced". Scored as registered: the step-fraction prediction (not
+"present" at 2.21%) is contradicted, and the noise-level alternative is supported. The result is
+reported as such; the step-fraction band is not used as a predictor across tracks.
