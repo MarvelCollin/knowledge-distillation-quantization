@@ -610,3 +610,15 @@ with one change: the loss over the vocabulary is computed in chunks of 128 posit
 (`training.loss_chunk` in `config/config_general_fp32.yaml`). This changes only the memory peak and
 the order of floating-point summation, not the objective, data, schedule or seed. Everything else
 in the float32-master entry stands.
+
+### 2026-12-05. Float32-master student: second memory deviation
+
+Written before the float32-master student is retrained and before any of its results exists. The
+restart ran out of GPU memory again at step 1,640, this time in the backward pass of a checkpointed
+layer. With float32 master weights the residual stream is also float32, so the activations saved at
+each checkpoint take twice the memory they take in the main run, on the longest samples at the end
+of the length curriculum. The run is restarted from scratch with one further change: the tensors the
+student backbone saves for its backward pass at the width of the residual stream are kept in host
+memory and copied back when needed (a saved-tensor hook, enabled only for float32 master weights).
+These are exact copies, so the arithmetic is unchanged; on a 32,768-token sample the peak falls from
+22.8 to 17.5 GiB, and padded batches of the same length stay below 20.6 GiB. Loss chunks stay at 128. Everything else in the float32-master entry stands.

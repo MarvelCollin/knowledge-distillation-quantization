@@ -1,3 +1,4 @@
+import contextlib
 import torch
 import torch.nn as nn
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -20,13 +21,30 @@ class StudentModel(nn.Module):
     def _amp(self):
         return torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.fp32_master)
 
+    def _offload_residual(self):
+        if not self.fp32_master:
+            return contextlib.nullcontext()
+        width = self.model.config.hidden_size
+
+        def pack(t):
+            if t.is_cuda and t.dim() == 3 and t.shape[-1] == width:
+                host = torch.empty(t.size(), dtype=t.dtype, pin_memory=True)
+                host.copy_(t)
+                return t.device, host
+            return t
+
+        def unpack(p):
+            return p[1].to(p[0], non_blocking=True) if isinstance(p, tuple) else p
+
+        return torch.autograd.graph.saved_tensors_hooks(pack, unpack)
+
     def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
         with self._amp():
             outputs = self.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
         return outputs.logits.to(torch.bfloat16) if self.fp32_master else outputs.logits
 
     def forward_hidden(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-        with self._amp():
+        with self._amp(), self._offload_residual():
             outputs = self.model.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
         hidden = outputs.last_hidden_state
         return hidden.to(torch.bfloat16) if self.fp32_master else hidden
