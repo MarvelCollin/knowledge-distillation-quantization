@@ -527,3 +527,17 @@ Cells: instruct track, original and distilled arms quantized at 5 bits with grou
 three-draw cells. Analysis: `scripts/revision_analysis.py` with its registered settings and
 `logs/revision_spec_instruct_w5.json` (label, interaction against the single instruct bf16 draw).
 The result is reported whatever it shows.
+
+### 2026-12-05. Overlapping cells and rerun
+
+Written before any record named below was read. A queue-script error let the instruct 5-bit cell at
+seed 1234 (`iladder_w5g128`) start while the instruct real-kernel bfloat16 control at seed 1234
+(`rk_ins_bf16`) was in its test-execution phase, so the distilled arm of the control and the 5-bit
+cell shared the GPU. The memory still held when each cell ended then made the GPU check abort every
+later cell of both queues before any generation (`rk_ins_bf16_s42`, `rk_ins_bf16_s2026`,
+`rk_ins_w4g128_s42`, `rk_ins_w4g128_s2026`, the six seed-101 cells, `iladder_w5g128_s42`,
+`iladder_w5g128_s2026`). Sampling parameters and per-request seeds do not depend on what else runs
+on the GPU, but memory pressure can change scheduling and preemption, so the records of the two
+overlapping cells are discarded unread (kept outside the record directory) and both cells are rerun
+in full. The cell launcher now waits for GPU memory to be released instead of aborting, and the
+cells run in one sequential queue. Nothing else changes.
