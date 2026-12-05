@@ -569,3 +569,16 @@ with the seed-7 original-arm records of the same seed and precision, with the se
 three-draw cells. Analysis: `logs/revision_spec_fp32.json`, same quantities as
 `logs/revision_spec_trainseed3.json`. If the bfloat16 interval does not lie above zero, the
 experiment is uninformative. Every result is reported whatever it shows.
+
+### 2026-12-05. Post hoc analyses prompted by an internal review
+
+Written after the records involved were read. All are post hoc and labelled so wherever reported.
+They use `scripts/revision_analysis.py` with its registered settings.
+
+1. Split precision, paired against its co-quantized control: the distilled split-precision record
+   against the distilled co-quantized record of the same configuration (think ratio 0.85, identical
+   4-bit backbone grid), `logs/revision_spec_split_posthoc.json`.
+2. External replication, interaction of the bfloat16 gap with the 4-bit gap,
+   `logs/revision_spec_ext_interaction_posthoc.json`.
+3. Precision of the bfloat16-trained updates, `scripts/update_precision.py`,
+   `logs/update_precision_{base,instruct}.json`.
