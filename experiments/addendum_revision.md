@@ -600,3 +600,13 @@ are reported beside, not instead of, the scored ones. bfloat16 +9.78 [+6.84, +12
 "present"; 8 bits +10.60 [+7.87, +13.43], "present", interaction -0.8 [-3.4, +1.8]; 4 bits -2.41
 [-4.00, -0.83], "reversed", interaction +12.2 [+8.4, +16.1], "reduced". All three agree with the
 registered predictions.
+
+### 2026-12-05. Float32-master student: memory deviation
+
+Written before the float32-master student is retrained and before any of its results exists. The
+first training attempt ran out of GPU memory at step 1,630 of 5,283 (a long sample in the loss
+chunk, with float32 weights and gradients leaving less headroom). The run is restarted from scratch
+with one change: the loss over the vocabulary is computed in chunks of 128 positions instead of 512
+(`training.loss_chunk` in `config/config_general_fp32.yaml`). This changes only the memory peak and
+the order of floating-point summation, not the objective, data, schedule or seed. Everything else
+in the float32-master entry stands.

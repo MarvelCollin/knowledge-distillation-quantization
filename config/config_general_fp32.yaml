@@ -47,6 +47,7 @@ teacher:
   rejection_top_p: 0.95
 training:
   master_dtype: float32
+  loss_chunk: 128
   alpha: 0.7
   batch_size: 1
   batch_token_budget: 32768

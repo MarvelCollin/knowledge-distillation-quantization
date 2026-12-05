@@ -418,7 +418,7 @@ def main():
             sample_alpha = alpha * sample_has_teacher.float()
             has_teacher = bool(sample_has_teacher.any())
 
-            loss_chunk = 512 if seq_len > 8192 else 1024
+            loss_chunk = config["training"].get("loss_chunk") or (512 if seq_len > 8192 else 1024)
             total_val, distill_val, task_val = compute_loss_chunked_backward(
                 hidden, lm_head_weight, teacher_ids, teacher_probs, qead_weights, labels,
                 sample_alpha, effective_lambda, distill_temp,
