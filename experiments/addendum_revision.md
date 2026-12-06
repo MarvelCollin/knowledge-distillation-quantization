@@ -630,3 +630,27 @@ student. Training completed all 5,283 steps. Its saved checkpoints carried the `
 that `torch.compile` adds to parameter names, and a duplicate of the tied output embedding, so they
 did not load. The names were corrected and the duplicate dropped; no tensor value was changed. Both
 checkpoints now load with no missing or unexpected parameters, and the save code strips the prefix.
+
+### 2026-12-06. Float32-master student: measured step fractions and predictions
+
+Written after the float32-master student was trained and measured (queue log: training done 02:11
+UTC, measurement done 02:16 UTC 2026-12-06) and before any of its cells has run. The update is
+`kd_delta_rel` = 0.0134 (bfloat16 master, training seed 7: 0.0089; seed 101: 0.0087). 13.2% of the
+linear weights are bit-identical after training (`logs/update_precision_base_fp32.json`), against
+50.2% with bfloat16 master weights. At group 128 (`logs/weightstats_base_fp32.json`,
+`logs/cos_ladder_base_fp32_g128.json`):
+
+| Bits | `noise_rel` | Step fraction | `kd_cos` | Prediction by the 0.5B rule |
+|---|---|---|---|---|
+| 4 | 0.127 | 3.06% | 0.198 | none (between 2.53% and 4.35%) |
+| 8 | 0.0070 | 55.4% | 0.808 | "present" |
+
+Predictions, fixed now:
+- 0.5B rule: the 8-bit gap is "present"; the 4-bit step fraction lies between the two edges, so the
+  rule makes no prediction there.
+- Noise-level alternative: 4-bit noise is that of every other 4-bit round-to-nearest cell (0.127),
+  so the 4-bit gap is reduced, with the interaction against bfloat16 above zero; 8-bit noise is
+  0.0070, so the 8-bit gap is "present".
+The bfloat16 gap is expected "present"; if its interval does not lie above zero, the experiment is
+uninformative and no prediction is scored. Cells, decoding seeds and analysis are those of the
+float32-master entry (`logs/revision_spec_fp32.json`).

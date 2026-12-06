@@ -1,0 +1,55 @@
+{
+ "layers": 196,
+ "weights": 1310195712,
+ "fraction_unchanged": 0.13181148008519813,
+ "by_magnitude": [
+  {
+   "lo": 0.0,
+   "hi": 0.000244140625,
+   "count": 9968781,
+   "unchanged": 6812,
+   "fraction_unchanged": 0.0006833332982237246,
+   "share_of_weights": 0.00760861977237184
+  },
+  {
+   "lo": 0.000244140625,
+   "hi": 0.0009765625,
+   "count": 29896339,
+   "unchanged": 103467,
+   "fraction_unchanged": 0.00346085853522065,
+   "share_of_weights": 0.022818223816626258
+  },
+  {
+   "lo": 0.0009765625,
+   "hi": 0.00390625,
+   "count": 118476899,
+   "unchanged": 1643224,
+   "fraction_unchanged": 0.013869573004269803,
+   "share_of_weights": 0.09042687127951766
+  },
+  {
+   "lo": 0.00390625,
+   "hi": 0.015625,
+   "count": 428183502,
+   "unchanged": 23356872,
+   "fraction_unchanged": 0.05454874344971843,
+   "share_of_weights": 0.32680881037717824
+  },
+  {
+   "lo": 0.015625,
+   "hi": 0.0625,
+   "count": 681083389,
+   "unchanged": 126584605,
+   "fraction_unchanged": 0.18585771881158006,
+   "share_of_weights": 0.5198333216648475
+  },
+  {
+   "lo": 0.0625,
+   "hi": Infinity,
+   "count": 42586802,
+   "unchanged": 21003856,
+   "fraction_unchanged": 0.49320106262029256,
+   "share_of_weights": 0.03250415308945844
+  }
+ ]
+}
