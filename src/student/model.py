@@ -61,7 +61,7 @@ class StudentModel(nn.Module):
         if spec:
             remove_qat(self.model)
         if self.fp32_master:
-            state = {k: v.to(torch.bfloat16) for k, v in self.model.state_dict().items()}
+            state = {k.removeprefix("_orig_mod."): v.to(torch.bfloat16) for k, v in self.model.state_dict().items()}
             if self.model.config.tie_word_embeddings:
                 state.pop("lm_head.weight", None)
             self.model.config.torch_dtype = torch.bfloat16

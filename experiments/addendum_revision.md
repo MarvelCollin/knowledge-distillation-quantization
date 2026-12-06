@@ -622,3 +622,11 @@ student backbone saves for its backward pass at the width of the residual stream
 memory and copied back when needed (a saved-tensor hook, enabled only for float32 master weights).
 These are exact copies, so the arithmetic is unchanged; on a 32,768-token sample the peak falls from
 22.8 to 17.5 GiB, and padded batches of the same length stay below 20.6 GiB. Loss chunks stay at 128. Everything else in the float32-master entry stands.
+
+### 2026-12-06. Float32-master student: checkpoint names
+
+Written after training finished and before any measurement or evaluation of the float32-master
+student. Training completed all 5,283 steps. Its saved checkpoints carried the `_orig_mod.` prefix
+that `torch.compile` adds to parameter names, and a duplicate of the tied output embedding, so they
+did not load. The names were corrected and the duplicate dropped; no tensor value was changed. Both
+checkpoints now load with no missing or unexpected parameters, and the save code strips the prefix.
