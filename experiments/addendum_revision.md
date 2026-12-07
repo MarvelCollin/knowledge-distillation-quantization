@@ -694,3 +694,10 @@ with the seed-7 original-arm records of the same seed and precision. The 8-bit c
 was "present" with no detectable interaction for both bfloat16- and float32-master students. Analysis:
 `logs/revision_spec_fp32_s101.json`. If the bfloat16 interval does not lie above zero, the replicate
 is uninformative. Every result is reported whatever it shows.
+
+### 2026-12-07. Float32-master second seed: measured update
+
+Recorded after training and measurement and before any evaluation result of this student was read.
+The update is 1.34% of the weight norm (`kd_delta_rel` 0.01344, seed 7: 0.01344), 13.2% of the
+linear weights are unchanged (seed 7: 13.2%), the relative 4-bit quantization noise is 0.127, and the
+4-bit step fraction is 3.06% (seed 7: 3.06%). The predictions of the entry above are unchanged.
