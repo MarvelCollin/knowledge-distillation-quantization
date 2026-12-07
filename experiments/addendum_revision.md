@@ -701,3 +701,29 @@ Recorded after training and measurement and before any evaluation result of this
 The update is 1.34% of the weight norm (`kd_delta_rel` 0.01344, seed 7: 0.01344), 13.2% of the
 linear weights are unchanged (seed 7: 13.2%), the relative 4-bit quantization noise is 0.127, and the
 4-bit step fraction is 3.06% (seed 7: 3.06%). The predictions of the entry above are unchanged.
+
+### 2026-12-07. Float32-master second seed: outcome
+
+Analysis `logs/revision_fp32_s101.json` (`scripts/revision_analysis.py --spec
+logs/revision_spec_fp32_s101.json`). The 4-bit checkpoint passed the grid check (16 distinct values per
+128-value window).
+
+| Cell | Gap, test-case rate points [95% CI] | Label | Interaction [95% CI] | Solved [95% CI] |
+|---|---|---|---|---|
+| bf16 | +8.6 [+6.0, +11.4] | present | | +12.3 [+6.0, +19.3] |
+| W4, g128 | +8.6 [+6.1, +11.2] | present | +0.1 [-2.8, +3.0] | +15.3 [+9.3, +22.0] |
+
+Both predictions are confirmed: the bfloat16 gap is present, and the 4-bit gap is present with an
+interaction that does not lie above zero.
+
+Descriptive, not registered. Problems with a truncated sample, distilled arm, per draw (seeds 1234, 42,
+2026): 1, 0, 0 at bfloat16 and 7, 5, 3 at 4 bits. Generated tokens per sample, estimated from the vLLM
+throughput lines (output tokens per second times elapsed time, summed over the generate calls of a run,
+divided by 1,140 samples): about 1,800 at bfloat16 and 420 at 4 bits.
+
+Correction to the seed-7 outcome entry above. Its figures of about 200 generated tokens per sample at
+4 bits and about 8,300 at bfloat16 and 8 bits came from a first reading of the same logs. Recomputed
+with the method just described, counting each generate call once, the seed-7 figures are about 360 at
+4 bits, 8,400 at bfloat16 and 8,600 at 8 bits. The conclusion is unchanged: at 4 bits the model answers
+far more briefly. For comparison, the bfloat16-master seed-101 student generates about 4,400 tokens per
+sample at 4 bits.

@@ -1,0 +1,140 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "fp32s101_bf16": {
+      "gap_test_rate_pts": 8.636767955008466,
+      "ci": [
+        5.966911497605568,
+        11.36669197170268
+      ],
+      "label": "present",
+      "gap_solved_problems": 12.333333333333332,
+      "ci_solved": [
+        6.0,
+        19.333333333333332
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_base_v2_verified.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s1234.json",
+          "seed": 1234,
+          "solved_original": 12,
+          "solved_distilled": 29,
+          "only_original": 3,
+          "only_distilled": 20,
+          "mcnemar_p": 0.00048828125
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_base_bf16_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s42.json",
+          "seed": 42,
+          "solved_original": 18,
+          "solved_distilled": 25,
+          "only_original": 7,
+          "only_distilled": 14,
+          "mcnemar_p": 0.18924713134765625
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_base_bf16_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s2026.json",
+          "seed": 2026,
+          "solved_original": 15,
+          "solved_distilled": 28,
+          "only_original": 2,
+          "only_distilled": 15,
+          "mcnemar_p": 0.002349853515625
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.020760233918128656,
+          "pass_at_5": 0.06420772210245895,
+          "test_rate_all_samples": 0.12533930159823248
+        },
+        "distilled": {
+          "pass_at_1": 0.05584795321637426,
+          "pass_at_5": 0.11624048466153736,
+          "test_rate_all_samples": 0.21154629709334022
+        }
+      }
+    },
+    "fp32s101_w4g128": {
+      "gap_test_rate_pts": 8.556425927520014,
+      "ci": [
+        6.070434110117259,
+        11.239748511491767
+      ],
+      "label": "present",
+      "gap_solved_problems": 15.333333333333332,
+      "ci_solved": [
+        9.333333333333332,
+        22.0
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s1234.json",
+          "seed": 1234,
+          "solved_original": 6,
+          "solved_distilled": 22,
+          "only_original": 0,
+          "only_distilled": 16,
+          "mcnemar_p": 3.0517578125e-05
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s42.json",
+          "seed": 42,
+          "solved_original": 8,
+          "solved_distilled": 24,
+          "only_original": 3,
+          "only_distilled": 19,
+          "mcnemar_p": 0.0008554458618164062
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 9,
+          "solved_distilled": 23,
+          "only_original": 2,
+          "only_distilled": 16,
+          "mcnemar_p": 0.001312255859375
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.007894736842105262,
+          "pass_at_5": 0.03030156977525398,
+          "test_rate_all_samples": 0.06449456256635391
+        },
+        "distilled": {
+          "pass_at_1": 0.043567251461988296,
+          "pass_at_5": 0.10134748292643031,
+          "test_rate_all_samples": 0.17173395311468825
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 0.08034202748845232,
+        "ci": [
+          -2.844002177869401,
+          2.979220587190468
+        ],
+        "label": "not distinguishable from the reference gain"
+      },
+      "retention_bound": {
+        "p95_gap_minus_half_reference": 6.276357143213736,
+        "smallest_fraction_excluded": null
+      }
+    }
+  }
+}
