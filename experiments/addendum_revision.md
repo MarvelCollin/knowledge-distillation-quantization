@@ -727,3 +727,8 @@ with the method just described, counting each generate call once, the seed-7 fig
 4 bits, 8,400 at bfloat16 and 8,600 at 8 bits. The conclusion is unchanged: at 4 bits the model answers
 far more briefly. For comparison, the bfloat16-master seed-101 student generates about 4,400 tokens per
 sample at 4 bits.
+
+### 2026-12-07. Rounding correction
+
+The seed-7 float32-master 8-bit interval in the outcome entry above, [+5.1, +9.6], rounds from
+[5.047, 9.636] in `logs/revision_fp32.json` and is [+5.0, +9.6]. No label changes.
