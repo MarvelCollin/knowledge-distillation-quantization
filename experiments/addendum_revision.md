@@ -674,3 +674,23 @@ against about 8,300 at bfloat16 and 8 bits (vLLM throughput logs), and truncates
 per draw, against 96 to 117 for the seed-101 bfloat16-master student at 4 bits. The gain at 4 bits is thus
 kept with a change of behaviour, from long reasoning to short direct answers. This is one training
 run; no second seed of the float32-master student was trained.
+
+### 2026-12-07. Float32-master student: second training seed
+
+Written before the student below is trained. The float32-master result rests on one training run,
+so the same recipe and configuration (`config/config_general_fp32.yaml`, with the memory settings and
+save fix of the entries above) is trained once more at training seed 101 (`scripts/train.py --seed
+101`). Its update is measured as before (`logs/weightstats_base_fp32_s101.json`,
+`logs/cos_ladder_base_fp32_s101_g128.json`, `logs/update_precision_base_fp32_s101.json`) before any
+evaluation.
+
+Predictions, fixed now, from the seed-7 float32-master result: the bfloat16 gap is "present"; the
+4-bit gap is "present" and its interaction against bfloat16 does not lie above zero (no detectable
+reduction). Descriptive expectation: at 4 bits the model answers far more briefly than at bfloat16.
+
+Cells. Distilled arm only, at bfloat16 and at 4 bits with group size 128 (simulated with
+`scripts/quantize_int8.py`, grid-checked), three draws at decoding seeds 1234, 42 and 2026, paired
+with the seed-7 original-arm records of the same seed and precision. The 8-bit cell is not run: it
+was "present" with no detectable interaction for both bfloat16- and float32-master students. Analysis:
+`logs/revision_spec_fp32_s101.json`. If the bfloat16 interval does not lie above zero, the replicate
+is uninformative. Every result is reported whatever it shows.

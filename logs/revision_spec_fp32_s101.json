@@ -1,0 +1,43 @@
+{
+ "cells": {
+  "fp32s101_bf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_base_v2_verified.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_base_bf16_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_base_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_bf16_s2026.json"
+    ]
+   ]
+  },
+  "fp32s101_w4g128": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g128.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g128_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s2026.json"
+    ]
+   ]
+  }
+ },
+ "reference": "fp32s101_bf16",
+ "interaction": [
+  "fp32s101_w4g128"
+ ],
+ "retention": [
+  "fp32s101_w4g128"
+ ]
+}
