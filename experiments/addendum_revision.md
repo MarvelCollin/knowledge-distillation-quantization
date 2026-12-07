@@ -671,6 +671,6 @@ negative.
 Descriptive, not registered. The 4-bit checkpoint passed the grid check (16 distinct values per
 128-value window). At 4 bits the distilled model answers with about 200 generated tokens per sample,
 against about 8,300 at bfloat16 and 8 bits (vLLM throughput logs), and truncates on 1 to 5 problems
-per draw, against 96 to 117 for the bfloat16-master student at 4 bits. The gain at 4 bits is thus
+per draw, against 96 to 117 for the seed-101 bfloat16-master student at 4 bits. The gain at 4 bits is thus
 kept with a change of behaviour, from long reasoning to short direct answers. This is one training
 run; no second seed of the float32-master student was trained.
