@@ -654,3 +654,23 @@ Predictions, fixed now:
 The bfloat16 gap is expected "present"; if its interval does not lie above zero, the experiment is
 uninformative and no prediction is scored. Cells, decoding seeds and analysis are those of the
 float32-master entry (`logs/revision_spec_fp32.json`).
+
+### 2026-12-07. Float32-master student: outcome
+
+Written after the nine cells were analysed with `logs/revision_spec_fp32.json`
+(`logs/revision_fp32.json`). Test-case-rate gaps over three draws: bfloat16 +7.5 [+4.9, +10.0],
+"present", so the experiment is informative; 8 bits +7.3 [+5.1, +9.6], "present", interaction +0.1
+[-2.7, +2.9]; 4 bits +10.0 [+7.4, +12.7], "present", interaction -2.5 [-5.8, +0.7]. Solved-problem
+gaps are "present" in all three cells (4 bits: +15.7 [+8.7, +23.0]).
+
+Scoring. The 0.5B rule's 8-bit prediction ("present") is confirmed; it made no 4-bit prediction. The
+noise-level alternative's 8-bit prediction is confirmed and its 4-bit prediction (a reduced gain,
+interaction above zero) is not: the interaction interval contains zero and its point estimate is
+negative.
+
+Descriptive, not registered. The 4-bit checkpoint passed the grid check (16 distinct values per
+128-value window). At 4 bits the distilled model answers with about 200 generated tokens per sample,
+against about 8,300 at bfloat16 and 8 bits (vLLM throughput logs), and truncates on 1 to 5 problems
+per draw, against 96 to 117 for the bfloat16-master student at 4 bits. The gain at 4 bits is thus
+kept with a change of behaviour, from long reasoning to short direct answers. This is one training
+run; no second seed of the float32-master student was trained.
