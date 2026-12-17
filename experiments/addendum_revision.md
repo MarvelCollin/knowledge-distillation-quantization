@@ -732,3 +732,14 @@ sample at 4 bits.
 
 The seed-7 float32-master 8-bit interval in the outcome entry above, [+5.1, +9.6], rounds from
 [5.047, 9.636] in `logs/revision_fp32.json` and is [+5.0, +9.6]. No label changes.
+
+### 2026-12-17. Students trained in revision: incomplete teacher cache
+
+Found while checking the manuscript against the training logs, after every result was read. The four
+students trained under this addendum (general-base bf16 at training seed 101, float32 at seeds 7 and
+101, and the 0.5B student) were trained with 380 of the 2,600 teacher cache files missing from the
+training machine. Their logs report 1,530 verified teacher traces (1,377 for training, 153 for
+validation) and 5,463 short traces, where the original students had 1,809 (1,628 and 181) and 5,385.
+The entries above that state an unchanged teacher cache are wrong on this point. The four students
+share the same reduced set, so comparisons among them are matched in data. Comparisons between them
+and the original seed-7 student are not. No run was repeated and no label changes.
