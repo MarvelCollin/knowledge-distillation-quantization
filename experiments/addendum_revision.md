@@ -743,3 +743,34 @@ validation) and 5,463 short traces, where the original students had 1,809 (1,628
 The entries above that state an unchanged teacher cache are wrong on this point. The four students
 share the same reduced set, so comparisons among them are matched in data. Comparisons between them
 and the original seed-7 student are not. No run was repeated and no label changes.
+
+### 2026-12-17. Float32-master student on the complete teacher cache
+
+Written before the student below is trained. The entry above leaves the seed-7 comparison of float32
+with bfloat16 master weights unmatched in data. The missing cache files have been found, and the
+float32-master student is trained once more at training seed 7 on the complete cache, with
+`config/config_general_fp32.yaml` and the memory settings and save fix of the earlier entries. Training
+starts only if the data loader reports the corpus of the original seed-7 student: 1,628 teacher and
+5,385 short training traces and 181 validation traces. The existing seed-7 float32 result stays in the
+record and is reported beside this one.
+
+After training and before any evaluation result is read, the update is measured as before
+(`logs/weightstats_base_fp32full.json`, `logs/cos_ladder_base_fp32full_g128.json`,
+`logs/update_precision_base_fp32full.json`).
+
+Predictions, fixed now, from the two float32-master results: the bfloat16 gap is "present"; the 4-bit
+gap is "present" and its interaction against bfloat16 does not lie above zero; the 8-bit gap is
+"present". Matched contrast, predicted above zero: the 4-bit gap of this student minus the 4-bit gap of
+the bfloat16-master seed-7 student (`logs/revision_spec_fp32full_contrast.json`, read from the
+`reference_minus_cell` field). If the 4-bit prediction or the contrast fails, the statement that master
+precision decides the 4-bit outcome is withdrawn from the manuscript for seed 7 and the
+disagreement between the runs is reported.
+
+Cells. Distilled arm only, at bfloat16 and at 4 and 8 bits with group size 128 (simulated with
+`scripts/quantize_int8.py`, grid-checked), three draws at decoding seeds 1234, 42 and 2026, paired with
+the seed-7 original-arm records of the same seed and precision, with the settings of the three-draw
+cells. Analysis: `logs/revision_spec_fp32full.json`. If the bfloat16 interval does not lie above zero,
+the experiment is uninformative. Every result is reported whatever it shows.
+
+Post hoc, on records that exist and whose separate results are known: the same contrast at training
+seed 101, where both students already share their data (`logs/revision_spec_seed101_contrast.json`).
