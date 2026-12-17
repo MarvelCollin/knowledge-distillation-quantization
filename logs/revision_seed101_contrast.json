@@ -1,0 +1,136 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "fp32s101_w4g128": {
+      "gap_test_rate_pts": 8.556425927520014,
+      "ci": [
+        6.070434110117259,
+        11.239748511491767
+      ],
+      "label": "present",
+      "gap_solved_problems": 15.333333333333332,
+      "ci_solved": [
+        9.333333333333332,
+        22.0
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s1234.json",
+          "seed": 1234,
+          "solved_original": 6,
+          "solved_distilled": 22,
+          "only_original": 0,
+          "only_distilled": 16,
+          "mcnemar_p": 3.0517578125e-05
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s42.json",
+          "seed": 42,
+          "solved_original": 8,
+          "solved_distilled": 24,
+          "only_original": 3,
+          "only_distilled": 19,
+          "mcnemar_p": 0.0008554458618164062
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_fp32s101_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 9,
+          "solved_distilled": 23,
+          "only_original": 2,
+          "only_distilled": 16,
+          "mcnemar_p": 0.001312255859375
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.007894736842105262,
+          "pass_at_5": 0.03030156977525398,
+          "test_rate_all_samples": 0.06449456256635391
+        },
+        "distilled": {
+          "pass_at_1": 0.043567251461988296,
+          "pass_at_5": 0.10134748292643031,
+          "test_rate_all_samples": 0.17173395311468825
+        }
+      }
+    },
+    "bf16master_s101_w4g128": {
+      "gap_test_rate_pts": -2.4131301827781124,
+      "ci": [
+        -3.9957821814924253,
+        -0.8323870456225605
+      ],
+      "label": "reversed",
+      "gap_solved_problems": -2.6666666666666665,
+      "ci_solved": [
+        -6.333333333333333,
+        1.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_w4g128_s1234.json",
+          "seed": 1234,
+          "solved_original": 6,
+          "solved_distilled": 6,
+          "only_original": 3,
+          "only_distilled": 3,
+          "mcnemar_p": 1.0
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_w4g128_s42.json",
+          "seed": 42,
+          "solved_original": 8,
+          "solved_distilled": 5,
+          "only_original": 4,
+          "only_distilled": 1,
+          "mcnemar_p": 0.375
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ts101_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 9,
+          "solved_distilled": 4,
+          "only_original": 6,
+          "only_distilled": 1,
+          "mcnemar_p": 0.125
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.007894736842105262,
+          "pass_at_5": 0.03030156977525398,
+          "test_rate_all_samples": 0.06449456256635391
+        },
+        "distilled": {
+          "pass_at_1": 0.007894736842105262,
+          "pass_at_5": 0.02146975831186358,
+          "test_rate_all_samples": 0.05372586152477691
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 10.969556110298125,
+        "ci": [
+          8.330045491978574,
+          13.725069505886156
+        ],
+        "label": "reduced"
+      }
+    }
+  }
+}

@@ -774,3 +774,8 @@ the experiment is uninformative. Every result is reported whatever it shows.
 
 Post hoc, on records that exist and whose separate results are known: the same contrast at training
 seed 101, where both students already share their data (`logs/revision_spec_seed101_contrast.json`).
+
+Outcome of the post hoc contrast at training seed 101, read 2026-12-17 before the new student was
+trained (`logs/revision_seed101_contrast.json`): at 4 bits the gap of the float32-master student is
+11.0 points [+8.3, +13.7] larger than the gap of the bfloat16-master student trained on the same data
+with the same seed.
