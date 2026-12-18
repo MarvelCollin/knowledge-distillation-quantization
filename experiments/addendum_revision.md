@@ -791,3 +791,9 @@ interaction -0.37 [-3.29, +2.53]; 8 bits +8.19 [+5.56, +10.96], "present", inter
 [-4.70, +1.33]. The matched contrast, the 4-bit gap of this student minus that of the
 bfloat16-master seed-7 student, is +10.03 [+7.82, +12.45]. Every prediction above is confirmed and
 the seed-7 statement stands.
+
+Descriptive, not registered. Estimated from the engine's throughput logs, the student generates about
+9,900 tokens per sample at bfloat16, 9,800 at 8 bits and 5,400 at 4 bits. Problems with a truncated
+sample in the distilled arm, per draw at decoding seeds 1234, 42 and 2026: 4, 4 and 1 at bfloat16;
+4, 0 and 3 at 8 bits; 19, 14 and 14 at 4 bits, against 157, 144 and 153 for the bfloat16-master
+seed-7 student at 4 bits.
