@@ -779,3 +779,15 @@ Outcome of the post hoc contrast at training seed 101, read 2026-12-17 before th
 trained (`logs/revision_seed101_contrast.json`): at 4 bits the gap of the float32-master student is
 11.0 points [+8.3, +13.7] larger than the gap of the bfloat16-master student trained on the same data
 with the same seed.
+
+Outcome of the float32-master student on the complete cache, read 2026-12-19. The data loader
+reported 1,628 teacher and 5,385 short training traces and 181 validation traces, so training ran on
+the corpus of the original seed-7 student. Measured before evaluation: 12.98% of the linear weights
+are bit-identical to their starting values, the update is 1.37% of the weight norm, the step fraction
+is 3.11% at 4 bits and 56.3% at 8 bits, and `kd_cos` at 4 bits is 0.199. Results
+(`logs/revision_fp32full.json`, `logs/revision_fp32full_contrast.json`), test-rate gap with 95%
+interval: bfloat16 +6.50 [+3.80, +9.27], "present"; 4 bits +6.87 [+4.55, +9.36], "present",
+interaction -0.37 [-3.29, +2.53]; 8 bits +8.19 [+5.56, +10.96], "present", interaction -1.69
+[-4.70, +1.33]. The matched contrast, the 4-bit gap of this student minus that of the
+bfloat16-master seed-7 student, is +10.03 [+7.82, +12.45]. Every prediction above is confirmed and
+the seed-7 statement stands.
