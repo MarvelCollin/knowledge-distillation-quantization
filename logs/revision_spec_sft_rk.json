@@ -1,0 +1,52 @@
+{
+ "cells": {
+  "kd_minus_ce_rk_bf16": {
+   "draws": [
+    [
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s1234.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16_s42.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16_s2026.json"
+    ]
+   ]
+  },
+  "ce_rk_bf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16.json",
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_sft_rk_bf16_s2026.json"
+    ]
+   ]
+  },
+  "kd_rk_bf16": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_bf16_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_rk_bf16_s2026.json"
+    ]
+   ]
+  }
+ }
+}

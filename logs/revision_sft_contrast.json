@@ -1,0 +1,174 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "kd_minus_ce_bf16": {
+      "gap_test_rate_pts": 1.0401423201629796,
+      "ci": [
+        -1.125634528510799,
+        3.288085180665828
+      ],
+      "label": "not detected",
+      "gap_solved_problems": -0.6666666666666666,
+      "ci_solved": [
+        -5.0,
+        3.6666666666666665
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_bf16_s1234.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_base_v2_verified.json",
+          "seed": 1234,
+          "solved_original": 25,
+          "solved_distilled": 28,
+          "only_original": 4,
+          "only_distilled": 7,
+          "mcnemar_p": 0.548828125
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_bf16_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_base_bf16_s42.json",
+          "seed": 42,
+          "solved_original": 26,
+          "solved_distilled": 22,
+          "only_original": 11,
+          "only_distilled": 7,
+          "mcnemar_p": 0.480682373046875
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_bf16_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_base_bf16_s2026.json",
+          "seed": 2026,
+          "solved_original": 27,
+          "solved_distilled": 26,
+          "only_original": 6,
+          "only_distilled": 5,
+          "mcnemar_p": 1.0
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.04912280701754386,
+          "pass_at_5": 0.11569424727319468,
+          "test_rate_all_samples": 0.20585635993228316
+        },
+        "distilled": {
+          "pass_at_1": 0.05350877192982455,
+          "pass_at_5": 0.11683637999427476,
+          "test_rate_all_samples": 0.21125936128088146
+        }
+      },
+      "bootstrap_se": 1.1299538264976938,
+      "mde_2p8se": 3.1638707141935427,
+      "macro_all_samples": {
+        "gap_pts": 0.5873910815560425,
+        "ci": [
+          -0.35313788636616544,
+          1.56739674730223
+        ],
+        "label": "not detected"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 20.731112450144902,
+        "distilled_slot": 21.77125477030788
+      },
+      "original_slot_rate_ci": [
+        17.26692173434433,
+        24.452314379890044
+      ]
+    },
+    "kd_minus_ce_w4g128": {
+      "gap_test_rate_pts": 0.8851969814352528,
+      "ci": [
+        -0.7368606202896355,
+        2.5597719172536557
+      ],
+      "label": "not detected",
+      "gap_solved_problems": 3.0,
+      "ci_solved": [
+        0.0,
+        6.333333333333333
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_w4g128_s1234.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ladder_w4g128.json",
+          "seed": 1234,
+          "solved_original": 2,
+          "solved_distilled": 7,
+          "only_original": 1,
+          "only_distilled": 6,
+          "mcnemar_p": 0.125
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ladder_w4g128_s42.json",
+          "seed": 42,
+          "solved_original": 2,
+          "solved_distilled": 5,
+          "only_original": 1,
+          "only_distilled": 4,
+          "mcnemar_p": 0.375
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_sft_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_ladder_w4g128_s2026.json",
+          "seed": 2026,
+          "solved_original": 4,
+          "solved_distilled": 5,
+          "only_original": 2,
+          "only_distilled": 3,
+          "mcnemar_p": 1.0
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.0043859649122807015,
+          "pass_at_5": 0.012313709682130733,
+          "test_rate_all_samples": 0.038839631574416805
+        },
+        "distilled": {
+          "pass_at_1": 0.010818713450292398,
+          "pass_at_5": 0.026162434057170895,
+          "test_rate_all_samples": 0.05037732059338326
+        }
+      },
+      "interaction": {
+        "reference_minus_cell": 0.15494533872772676,
+        "ci": [
+          -2.7477328209130016,
+          3.0682633679299425
+        ],
+        "label": "not distinguishable from the reference gain",
+        "bootstrap_se": 1.4936722737418278,
+        "mde_2p8se": 4.182282366477118
+      },
+      "bootstrap_se": 0.8373958665332523,
+      "mde_2p8se": 2.3447084262931064,
+      "macro_all_samples": {
+        "gap_pts": 1.1300804554091162,
+        "ci": [
+          0.2740216212234676,
+          2.126919898748815
+        ],
+        "label": "present"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 3.6584316088491002,
+        "distilled_slot": 4.543628590284353
+      },
+      "original_slot_rate_ci": [
+        2.420072982729116,
+        5.096590672569296
+      ]
+    }
+  }
+}

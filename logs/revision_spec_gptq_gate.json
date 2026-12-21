@@ -1,0 +1,68 @@
+{
+ "cells": {
+  "gate_base_gptq_minus_rtn_orig": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-1.5B_rk_w4g128.json",
+     "Student_original_Qwen2.5-1.5B_gq_w4_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_w4g128_s42.json",
+     "Student_original_Qwen2.5-1.5B_gq_w4_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-1.5B_rk_w4g128_s2026.json",
+     "Student_original_Qwen2.5-1.5B_gq_w4_s2026.json"
+    ]
+   ]
+  },
+  "gate_ins_gptq_minus_rtn_orig": {
+   "draws": [
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s1234.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json",
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s42.json"
+    ],
+    [
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json",
+     "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s2026.json"
+    ]
+   ]
+  },
+  "base_gptq_minus_rtn_dist": {
+   "draws": [
+    [
+     "Student_distilled_Qwen2.5-1.5B_rk_w4g128.json",
+     "Student_distilled_Qwen2.5-1.5B_gq_w4_s1234.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-1.5B_rk_w4g128_s42.json",
+     "Student_distilled_Qwen2.5-1.5B_gq_w4_s42.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-1.5B_rk_w4g128_s2026.json",
+     "Student_distilled_Qwen2.5-1.5B_gq_w4_s2026.json"
+    ]
+   ]
+  },
+  "ins_gptq_minus_rtn_dist": {
+   "draws": [
+    [
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s1234.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s42.json"
+    ],
+    [
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json",
+     "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s2026.json"
+    ]
+   ]
+  }
+ }
+}

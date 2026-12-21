@@ -797,3 +797,91 @@ Descriptive, not registered. Estimated from the engine's throughput logs, the st
 sample in the distilled arm, per draw at decoding seeds 1234, 42 and 2026: 4, 4 and 1 at bfloat16;
 4, 0 and 3 at 8 bits; 19, 14 and 14 at 4 bits, against 157, 144 and 153 for the bfloat16-master
 seed-7 student at 4 bits.
+
+### 2026-12-19. Cross-entropy-only control and current GPTQ toolchain
+
+Written on 2026-12-19, before any training or evaluation it governs, with every other result of this
+study known. It was kept on the training machine and not committed here first, which departs from the
+rule that a registration is committed before the runs it governs: the queue logged the file's sha256
+when it started, and this entry is committed after the runs. A first version (sha256 530c9244...) was
+replaced three minutes after the queue first started, when the first GPTQ call failed on start-up
+because the quantization environment has a CPU-only torch; no checkpoint, training run or evaluation
+existed then. The amendment moved GPTQ to the CPU and fixed 128 calibration sequences. The governing
+version, sha256 239cd0ccf059a86973414767c78a2937aeb45f3cc7515890909713090ce159c6, logged at
+2026-12-19 06:25 UTC, follows unchanged.
+
+> 1. CE-only control on teacher traces (sequence-level KD)
+> Student Qwen2.5-1.5B, config/config_general_sft.yaml: identical to config/config_general.yaml (same
+> data mix of 1628 R1 traces and 5385 short-CoT traces, seed 7, bfloat16 master weights, 3 epochs,
+> NEFTune, schedule) except alpha = 0.0, so the token-level KD term is off and the loss is
+> cross-entropy on the same traces. This also raises the cross-entropy weight from 0.3 to 1.0; the
+> update norm is measured (analyze_weight_quant, cos_ladder, update_precision) and reported next to
+> the KD student.
+> Cells: bfloat16, simulated RTN W4 g128, three draws each (seeds 1234, 42, 2026) on vLLM 0.6.6;
+> bfloat16 three draws on vLLM 0.33.0. Each is paired with the existing original-model records of the
+> same seed and engine.
+>
+> Contrasts (paired bootstrap over problems, 20,000 resamples, seed 12345, draws pooled as in the
+> paper):
+> P1 primary: KD student minus CE-only student at bfloat16, vLLM 0.6.6.
+> P2: interaction (KD minus original) minus (CE-only minus original), at W4 versus bfloat16: does the
+> 4-bit loss belong to logit KD or to any bfloat16 fine-tune of this size.
+> P3: CE-only gain over the original at bfloat16 and at W4 (descriptive retention).
+> P4: P1 on vLLM 0.33.0.
+> Metric: the paper's primary metric (first-sample test-case rate). The per-problem macro average over
+> all five samples is computed for every contrast as a robustness check; a sign disagreement is
+> reported.
+> Labels: present when the 95% interval excludes 0 in the stated direction, reversed when it excludes
+> 0 in the other direction, not detected otherwise. Every not-detected label is reported with the
+> minimum detectable effect (2.8 times the bootstrap standard error).
+> No directional prediction is registered. Limitation stated in advance: one training seed per arm;
+> the bootstrap over problems does not cover training-seed variance.
+>
+> 2. GPTQ W4A16 g128 with the current toolchain
+> llm-compressor GPTQ in the real-kernel image (versions logged), 128 calibration sequences of at most
+> 2048 tokens built from the dataset reference solutions of the training split (--calib-source
+> reference), identical for both arms, default dampening, run on CPU because the real-kernel image has
+> a CPU-only torch. Compressed checkpoints served by vLLM 0.33.0 with Marlin kernels. Base track and
+> instruct track, original and distilled arms, three draws each, compared with the existing
+> real-kernel RTN W4 cells on the same engine.
+> Sanity gate: if the original arm's GPTQ W4 test-case rate falls below its RTN W4 rate by more than
+> the RTN cell's own 95% interval width, the GPTQ result is reported as a toolchain failure and not
+> interpreted.
+>
+> 3. CPU-only reanalysis of existing records (no new generations)
+> Engine shift: which arm moves between vLLM 0.6.6 and 0.33.0, per-problem flips, truncation and
+> empty-sample rates. Metric robustness: macro all-sample intervals for the headline contrasts.
+> Failure taxonomy (no code block, truncation, parse failure, missing function, wrong answer) for both
+> arms.
+
+Toolchain logged for the GPTQ cells: llmcompressor 0.12.0.3, compressed-tensors 0.17.1, torch
+2.12.0+cpu.
+
+Outcome, read 2026-12-21. The data loader reported 1,628 teacher and 5,385 short training traces and
+181 validation traces. Measured before evaluation: the control's update is 0.91% of the weight norm
+(KD student 0.89%), 50.2% of its linear weights are bit-identical to their starting values (50.2%),
+and `kd_cos` at 4 bits is 0.196 (0.194). Analyses: `logs/revision_sft.json`,
+`logs/revision_sft_contrast.json`, `logs/revision_sft_rk.json`, `logs/revision_gptq_base.json`,
+`logs/revision_gptq_ins.json`, `logs/revision_gptq_gate.json`, `logs/revision_xq_cpu.json`, each with
+its `logs/revision_spec_*.json`, written by `scripts/xq_analysis.py` (bootstrap of
+`scripts/revision_analysis.py` plus standard errors and the macro metric) and
+`scripts/xq_reanalysis.py` (engine shift and failure taxonomy). Test-rate gaps with 95% intervals:
+- P1: +1.04 [-1.13, +3.29], not detected, MDE 3.16; solved -0.67 [-5.00, +3.67]; macro +0.59
+  [-0.35, +1.57], not detected.
+- P2, KD minus control at W4: +0.89 [-0.74, +2.56], not detected, MDE 2.34; macro +1.13 [+0.27,
+  +2.13], present (same sign, different label). Difference of the interactions, bfloat16 minus W4:
+  +0.15 [-2.75, +3.07], not detected, MDE 4.18.
+- P3: control gain +8.49 [+5.41, +11.56] at bfloat16, present; -4.05 [-5.77, -2.35] at W4, reversed;
+  interaction +12.54 [+8.81, +16.36].
+- P4: -1.39 [-3.30, +0.53], not detected, MDE 2.74; macro -0.75 [-1.65, +0.11], not detected. The sign
+  differs from P1.
+- GPTQ sanity gate: passed on both tracks. Original arm, GPTQ minus RTN: base +3.82 [+1.35, +6.39],
+  instruct +3.42 [+0.82, +6.08].
+- GPTQ base: +6.44 [+3.83, +9.09], present; interaction against the bfloat16 control -1.26 [-4.67,
+  +2.14], not distinguishable, MDE 4.89; no retention fraction excluded. RTN on the same engine -2.05
+  [-4.14, +0.22].
+- GPTQ instruct: +4.21 [+1.69, +6.86], present; interaction +3.52 [+0.09, +6.88], reduced; retention of
+  89.8% or more excluded; solved +2.33 [-3.00, +8.00], not detected.
+- Engine shift, first-sample test rate from vLLM 0.6.6 to 0.33.0: original +2.47, KD student -1.88,
+  control +0.55 points; per-problem solve flips in both directions in every arm and draw
+  (`engine_flips_solved`).

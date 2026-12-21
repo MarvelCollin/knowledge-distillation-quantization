@@ -12,11 +12,18 @@ from src.data.problems import build_user_content, load_problems
 from src.data.teacher_cache import load_passing_responses
 from src.utils.reasoning import SYSTEM_PROMPT
 
-def build_calibration(config: dict, tokenizer, n_samples: int, max_len: int) -> list:
+def reference_completions(problems: list, n_train: int) -> dict:
+    return {i: {"text": problems[i]["code"]} for i in range(n_train) if problems[i].get("code")}
+
+
+def build_calibration(config: dict, tokenizer, n_samples: int, max_len: int, source: str = "teacher") -> list:
     problems = load_problems(config)
     cache_dir = config["data"]["teacher_cache_dir"]
     n_train = int(len(problems) * config["data"]["train_ratio"])
-    passing = load_passing_responses(cache_dir, n_train)
+    if source == "reference":
+        passing = reference_completions(problems, n_train)
+    else:
+        passing = load_passing_responses(cache_dir, n_train)
 
     texts, skipped = [], 0
     for idx in sorted(passing):
@@ -41,8 +48,8 @@ def build_calibration(config: dict, tokenizer, n_samples: int, max_len: int) -> 
             f"No passing teacher traces found under {cache_dir} for the first {n_train} "
             "problems. Calibration needs them; check the cache path in config."
         )
-    print(f"calibration: {len(texts)} sequences from the train split "
-          f"(requested {n_samples}, {len(passing)} passing traces available)")
+    print(f"calibration: {len(texts)} {source} sequences from the train split "
+          f"(requested {n_samples}, {len(passing)} available)")
     return texts
 
 W8_PER_CHANNEL = {"group_0": {"targets": ["Linear"], "weights": {
@@ -105,6 +112,9 @@ def main() -> None:
                          "quantize_int8.py. A different value needs a custom scheme.")
     ap.add_argument("--calib-samples", type=int, default=256)
     ap.add_argument("--calib-max-len", type=int, default=2048)
+    ap.add_argument("--calib-source", choices=["teacher", "reference"], default="teacher",
+                    help="teacher: passing teacher traces; reference: the dataset reference solutions, "
+                         "identical for the original and distilled models.")
     ap.add_argument("--config", default="config/config.yaml")
     ap.add_argument("--save-mode", choices=["fake", "compressed"], default="fake",
                     help="fake (default): dequantize back to bf16 and save a plain checkpoint")
@@ -126,7 +136,7 @@ def main() -> None:
     config = load_config(args.config)
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
 
-    texts = build_calibration(config, tokenizer, args.calib_samples, args.calib_max_len)
+    texts = build_calibration(config, tokenizer, args.calib_samples, args.calib_max_len, args.calib_source)
     # attention_mask is required: llm-compressor's run_calibration_forward calls
     # apply_pad_mask_to_batch, which zeroes padded positions via input_ids * attention_mask
     # and raises KeyError without it.

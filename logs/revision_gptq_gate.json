@@ -1,0 +1,318 @@
+{
+  "bootstrap": {
+    "resamples": 20000,
+    "rng_seed": 12345,
+    "unit": "problem",
+    "interval": "percentile 95%"
+  },
+  "cells": {
+    "gate_base_gptq_minus_rtn_orig": {
+      "gap_test_rate_pts": 3.8205503428882954,
+      "ci": [
+        1.3533998862648102,
+        6.392617259512357
+      ],
+      "label": "present",
+      "gap_solved_problems": 7.333333333333333,
+      "ci_solved": [
+        3.333333333333333,
+        12.0
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_rk_w4g128.json",
+          "distilled_file": "Student_original_Qwen2.5-1.5B_gq_w4_s1234.json",
+          "seed": 1234,
+          "solved_original": 6,
+          "solved_distilled": 14,
+          "only_original": 3,
+          "only_distilled": 11,
+          "mcnemar_p": 0.057373046875
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_rk_w4g128_s42.json",
+          "distilled_file": "Student_original_Qwen2.5-1.5B_gq_w4_s42.json",
+          "seed": 42,
+          "solved_original": 8,
+          "solved_distilled": 12,
+          "only_original": 2,
+          "only_distilled": 6,
+          "mcnemar_p": 0.2890625
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-1.5B_rk_w4g128_s2026.json",
+          "distilled_file": "Student_original_Qwen2.5-1.5B_gq_w4_s2026.json",
+          "seed": 2026,
+          "solved_original": 7,
+          "solved_distilled": 17,
+          "only_original": 1,
+          "only_distilled": 11,
+          "mcnemar_p": 0.00634765625
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.009649122807017544,
+          "pass_at_5": 0.02945008208166102,
+          "test_rate_all_samples": 0.08943215402714413
+        },
+        "distilled": {
+          "pass_at_1": 0.023099415204678366,
+          "pass_at_5": 0.06438298543561703,
+          "test_rate_all_samples": 0.11903245244038908
+        }
+      },
+      "bootstrap_se": 1.3020464375364424,
+      "mde_2p8se": 3.6457300251020386,
+      "macro_all_samples": {
+        "gap_pts": 3.141757040738932,
+        "ci": [
+          1.8661741902573874,
+          4.514607792616266
+        ],
+        "label": "present"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 8.774497144988667,
+        "distilled_slot": 12.595047487876961
+      },
+      "original_slot_rate_ci": [
+        6.923608642876883,
+        10.819537830703458
+      ]
+    },
+    "gate_ins_gptq_minus_rtn_orig": {
+      "gap_test_rate_pts": 3.420274884508335,
+      "ci": [
+        0.8232058931514422,
+        6.077245186958667
+      ],
+      "label": "present",
+      "gap_solved_problems": 5.333333333333333,
+      "ci_solved": [
+        -1.1102230246251565e-16,
+        11.0
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+          "distilled_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s1234.json",
+          "seed": 1234,
+          "solved_original": 16,
+          "solved_distilled": 23,
+          "only_original": 7,
+          "only_distilled": 14,
+          "mcnemar_p": 0.18924713134765625
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json",
+          "distilled_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s42.json",
+          "seed": 42,
+          "solved_original": 24,
+          "solved_distilled": 28,
+          "only_original": 8,
+          "only_distilled": 12,
+          "mcnemar_p": 0.5034446716308594
+        },
+        {
+          "original_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json",
+          "distilled_file": "Student_original_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s2026.json",
+          "seed": 2026,
+          "solved_original": 20,
+          "solved_distilled": 25,
+          "only_original": 7,
+          "only_distilled": 12,
+          "mcnemar_p": 0.359283447265625
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.037426900584795315,
+          "pass_at_5": 0.08950260266049741,
+          "test_rate_all_samples": 0.1761097242546842
+        },
+        "distilled": {
+          "pass_at_1": 0.04736842105263158,
+          "pass_at_5": 0.11209550683234897,
+          "test_rate_all_samples": 0.20212906372844394
+        }
+      },
+      "bootstrap_se": 1.328885025382017,
+      "mde_2p8se": 3.7208780710696474,
+      "macro_all_samples": {
+        "gap_pts": 2.3425182834349783,
+        "ci": [
+          1.1243146589986972,
+          3.5371496697273166
+        ],
+        "label": "present"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 16.307996901093226,
+        "distilled_slot": 19.72827178560156
+      },
+      "original_slot_rate_ci": [
+        13.476503041962394,
+        19.37050205303656
+      ]
+    },
+    "base_gptq_minus_rtn_dist": {
+      "gap_test_rate_pts": 12.318154428854266,
+      "ci": [
+        9.505471853939925,
+        15.255282569792834
+      ],
+      "label": "present",
+      "gap_solved_problems": 14.0,
+      "ci_solved": [
+        7.666666666666666,
+        21.0
+      ],
+      "label_solved": "present",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_rk_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_gq_w4_s1234.json",
+          "seed": 1234,
+          "solved_original": 7,
+          "solved_distilled": 20,
+          "only_original": 1,
+          "only_distilled": 14,
+          "mcnemar_p": 0.0009765625
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_rk_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_gq_w4_s42.json",
+          "seed": 42,
+          "solved_original": 7,
+          "solved_distilled": 24,
+          "only_original": 1,
+          "only_distilled": 18,
+          "mcnemar_p": 7.62939453125e-05
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-1.5B_rk_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-1.5B_gq_w4_s2026.json",
+          "seed": 2026,
+          "solved_original": 9,
+          "solved_distilled": 21,
+          "only_original": 3,
+          "only_distilled": 15,
+          "mcnemar_p": 0.007537841796875
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.011695906432748537,
+          "pass_at_5": 0.03164233427391322,
+          "test_rate_all_samples": 0.06258930877162779
+        },
+        "distilled": {
+          "pass_at_1": 0.04415204678362572,
+          "pass_at_5": 0.09149768360294677,
+          "test_rate_all_samples": 0.19687239964419959
+        }
+      },
+      "bootstrap_se": 1.476682718941062,
+      "mde_2p8se": 4.134711613034973,
+      "macro_all_samples": {
+        "gap_pts": 12.896769755948165,
+        "ci": [
+          10.896708151576233,
+          15.036425088464219
+        ],
+        "label": "present"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 6.720036727783994,
+        "distilled_slot": 19.03819115663826
+      },
+      "original_slot_rate_ci": [
+        4.833084176619026,
+        8.851322824321638
+      ]
+    },
+    "ins_gptq_minus_rtn_dist": {
+      "gap_test_rate_pts": 4.590972999340048,
+      "ci": [
+        1.7777165568356204,
+        7.464616597480237
+      ],
+      "label": "present",
+      "gap_solved_problems": 4.666666666666667,
+      "ci_solved": [
+        -2.333333333333333,
+        11.666666666666666
+      ],
+      "label_solved": "not detected",
+      "n_draws": 3,
+      "draws": [
+        {
+          "original_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s1234.json",
+          "seed": 1234,
+          "solved_original": 25,
+          "solved_distilled": 26,
+          "only_original": 12,
+          "only_distilled": 13,
+          "mcnemar_p": 1.0
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s42.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s42.json",
+          "seed": 42,
+          "solved_original": 21,
+          "solved_distilled": 32,
+          "only_original": 8,
+          "only_distilled": 19,
+          "mcnemar_p": 0.052238985896110535
+        },
+        {
+          "original_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_rk_ins_w4g128_s2026.json",
+          "distilled_file": "Student_distilled_Qwen2.5-Coder-1.5B-Instruct_gq_ins_w4_s2026.json",
+          "seed": 2026,
+          "solved_original": 23,
+          "solved_distilled": 25,
+          "only_original": 8,
+          "only_distilled": 10,
+          "mcnemar_p": 0.8145294189453125
+        }
+      ],
+      "pooled": {
+        "original": {
+          "pass_at_1": 0.047076023391812855,
+          "pass_at_5": 0.10214493109229952,
+          "test_rate_all_samples": 0.18346388912800207
+        },
+        "distilled": {
+          "pass_at_1": 0.06286549707602337,
+          "pass_at_5": 0.12286397812713606,
+          "test_rate_all_samples": 0.23724139909902156
+        }
+      },
+      "bootstrap_se": 1.4584759411527768,
+      "mde_2p8se": 4.083732635227775,
+      "macro_all_samples": {
+        "gap_pts": 4.902782935166279,
+        "ci": [
+          3.2466724177448008,
+          6.74024103525972
+        ],
+        "label": "present"
+      },
+      "arm_first_sample_rate": {
+        "original_slot": 19.3509511922183,
+        "distilled_slot": 23.94192419155835
+      },
+      "original_slot_rate_ci": [
+        16.07183099039938,
+        22.829365125062775
+      ]
+    }
+  }
+}
