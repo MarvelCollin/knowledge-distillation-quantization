@@ -81,6 +81,7 @@ release. To rerun the interval analysis, extract the archive and point
 These artifacts are too large to host here and are available from the corresponding author on request:
 
 - The student checkpoints, roughly 3 GB each
+- The verified teacher traces
 - The sparse top-k teacher logit cache
 
 The aggregate measurements (weight-space statistics, transmission ladders, quantizer comparisons and

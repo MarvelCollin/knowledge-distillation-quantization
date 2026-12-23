@@ -16,3 +16,4 @@ if [ "$count" -lt 80 ]; then
 fi
 
 EVAL_DIR="$DATA" python3 -u significance_tests.py | tee ../results/significance_tests.txt
+EVAL_DIR="$DATA" SUBSET_FILE="$DATA/verified_ids.json" python3 -u significance_tests.py | tee ../results/significance_tests_verified116.txt

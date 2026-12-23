@@ -11,19 +11,20 @@ recomputes:
 
 - Exact McNemar tests for those paired comparisons
 - Paired bootstrap 95% confidence intervals on the difference in problems solved
-- The same tests restricted to the 116-problem verified subset
+- The same tests restricted to the 116-problem verified subset (`data/verified_ids.json`)
 
 ## Data
 
 `data/` holds 83 evaluation records, one per configuration (student track x precision x seed).
 Each entry is `{"idx": <problem id>, "solved": <bool>}`. Only the fields the tests consume are
-included; the full generations they were derived from are large and are kept in the project
-repository instead.
+included; the per-problem records with the generated programs are attached to the `v2.0-paper`
+release of the project repository instead.
 
 ## Reproducing
 
 ```bash
-EVAL_DIR=../data python code/significance_tests.py
+EVAL_DIR=data python code/significance_tests.py
+EVAL_DIR=data SUBSET_FILE=data/verified_ids.json python code/significance_tests.py
 ```
 
 `significance_tests.py` uses only the Python standard library. Runtime is a few seconds.
