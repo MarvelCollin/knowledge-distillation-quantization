@@ -73,7 +73,8 @@ The per-problem evaluation records of the LeetCode cells are attached to the
 as `evaluation_records.tar.gz`. Each JSON file is one evaluated configuration and holds, for each of
 the 228 held-out problems, the five generated programs, the outcome of every test-case execution and
 the solve flag. Test inputs and expected outputs are not included; they belong to the LeetCodeDataset
-release. To rerun the interval analysis, extract the archive and point
+release. Files marked `[verified]` cover the 116-problem subset, and the two `rkspike` files are
+8-problem load tests that no result uses. To rerun the interval analysis, extract the archive and point
 `scripts/revision_analysis.py` at it.
 
 ## Available on request
