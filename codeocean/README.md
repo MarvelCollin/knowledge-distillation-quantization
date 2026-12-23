@@ -1,6 +1,6 @@
-# Significance tests for "Efficient Reasoning for Competitive Programming"
+# Significance tests for "Reasoning for Competitive Programming"
 
-Reproduces every paired significance test reported in the paper from the per-problem
+Reproduces the paired significance tests on the single- and two-draw cells from the per-problem
 execution records of each evaluated model.
 
 ## What this capsule does
@@ -9,7 +9,7 @@ execution records of each evaluated model.
 all 228 held-out LeetCode problems, whether that configuration solved the problem. The script
 recomputes:
 
-- Exact McNemar tests for every paired comparison in the paper
+- Exact McNemar tests for those paired comparisons
 - Paired bootstrap 95% confidence intervals on the difference in problems solved
 - The same tests restricted to the 116-problem verified subset
 
@@ -33,7 +33,7 @@ Results are deterministic: the bootstrap is seeded with `random.seed(12345)`.
 ## Related artifacts
 
 Full source code, training pipeline, and weight-space measurement scripts:
-https://github.com/MarvelCollin/knowledge-distillation-quantization at tag `v1.0-paper`
+https://github.com/MarvelCollin/knowledge-distillation-quantization at tag `v2.0-paper`
 
 ## License
 

@@ -1,12 +1,18 @@
-# Efficient Reasoning for Competitive Programming
+# Reasoning for Competitive Programming
 
-Code and measurement artifacts for the paper *"Efficient Reasoning for Competitive Programming:
-Precision Limits of Knowledge Distillation and Post-Training Quantization of Large Language
-Models."*
+Code, registrations and measurements for the paper *"Reasoning for Competitive Programming:
+Knowledge Distillation and Post-Training Quantization of Large Language Models in a 1.5B Model
+Family."*
 
-The study distills a DeepSeek-R1-Distill-Qwen-7B teacher into a 1.5B student on unit-test-verified
-LeetCode traces, then asks whether the distillation gain survives post-training quantization.
-It does at INT8 and does not at 4 bits, and the weight-space measurements here explain why.
+The study distills a DeepSeek-R1-Distill-Qwen-7B teacher into 1.5B Qwen2.5 students on
+unit-test-verified LeetCode traces, then asks whether the distillation gain survives post-training
+quantization. In this setting 8-bit weights preserve the gain. At 4 bits, round-to-nearest reduces it
+for students trained with bfloat16 master weights and not detectably for students trained with float32
+master weights, and GPTQ in a current toolchain keeps the base-track gain and part of the instruct
+gain. No weight-space quantity measured here predicts every outcome.
+
+The files under `notes/`, `history/` and `experiments/` are dated working records. Their wording and
+early conclusions are those of the time of writing; the paper states the final ones.
 
 ## What this repository contains
 
@@ -60,19 +66,25 @@ evaluation, the quantization grid, and the weight-space measurements.
 Problem statements are not redistributed here. They are pulled from the
 [LeetCodeDataset](https://arxiv.org/abs/2504.14655) release at runtime.
 
-## What is not in this repository
+## Evaluation records
 
-These artifacts are too large for Git and are **available from the corresponding author on
-request**:
+The per-problem evaluation records of the LeetCode cells are attached to the
+[`v2.0-paper` release](https://github.com/MarvelCollin/knowledge-distillation-quantization/releases/tag/v2.0-paper)
+as `evaluation_records.tar.gz`. Each JSON file is one evaluated configuration and holds, for each of
+the 228 held-out problems, the five generated programs, the outcome of every test-case execution and
+the solve flag. Test inputs and expected outputs are not included; they belong to the LeetCodeDataset
+release. To rerun the interval analysis, extract the archive and point
+`scripts/revision_analysis.py` at it.
 
-- **The four student checkpoints** (instruction-tuned and general-base, each distilled and
-  undistilled), roughly 3 GB each
-- **The sparse top-k teacher logit cache**
-- **Per-problem execution records** for each evaluation run
+## Available on request
 
-The aggregate measurements those runs produced — weight-space statistics, transmission ladders,
-and quantizer comparisons — are included under `logs/`, and every script needed to regenerate
-the rest is in `scripts/`.
+These artifacts are too large to host here and are available from the corresponding author on request:
+
+- The student checkpoints, roughly 3 GB each
+- The sparse top-k teacher logit cache
+
+The aggregate measurements (weight-space statistics, transmission ladders, quantizer comparisons and
+bootstrap intervals) are under `logs/`.
 
 ## License
 
@@ -82,9 +94,9 @@ release follow the terms of that release.
 ## Citation
 
 ```bibtex
-@article{collin2026efficient,
-  title   = {Efficient Reasoning for Competitive Programming: Precision Limits of Knowledge
-             Distillation and Post-Training Quantization of Large Language Models},
+@article{collin2026reasoning,
+  title   = {Reasoning for Competitive Programming: Knowledge Distillation and Post-Training
+             Quantization of Large Language Models in a 1.5B Model Family},
   author  = {Collin, Marvel and Tjahyadi, Bertrand Geraldo and Sanjaya, Helena Aurelia
              and Suhartono, Derwin},
   journal = {IEEE Access},
